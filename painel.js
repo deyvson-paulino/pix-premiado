@@ -5,8 +5,9 @@
    PIX PLATAFORMA — PAINEL DO VENDEDOR
    ============================================================ */
 
-   const API_URL = "https://nose-highways-agency-butler.trycloudflare.com";
-   /*const API_URL = window.location.origin;*/
+const API_URL = "https://nose-highways-agency-butler.trycloudflare.com";
+// const API_URL = window.location.origin;
+
 const token = localStorage.getItem("sellerToken");
 
 let sellerData = {};
@@ -29,6 +30,10 @@ const COMMISSION_LIMIT_CENTS = 356900;
 const COMMISSION_BELOW_RATE = 0.05;
 const COMMISSION_ABOVE_RATE = 0.10;
 
+/* ============================================================
+   FORMATAÇÃO E UTILITÁRIOS
+   ============================================================ */
+
 function money(cents) {
     return (Number(cents || 0) / 100).toLocaleString("pt-BR", {
         style: "currency",
@@ -46,11 +51,16 @@ function escapeHTML(value) {
     })[char]);
 }
 
+/* ============================================================
+   AUTENTICAÇÃO
+   ============================================================ */
+
 function requireLogin() {
     if (!token) {
         window.location.href = "entrar.html";
         return false;
     }
+
     return true;
 }
 
@@ -149,6 +159,7 @@ function openSection(sectionName) {
     });
 
     const section = $(`section-${sectionName}`);
+
     const button = document.querySelector(
         `[data-section="${sectionName}"]`
     );
@@ -206,9 +217,18 @@ function getProductStatus(product) {
     const status = String(product.status || "").toLowerCase();
 
     const statuses = {
-        available: { label: "Disponível", className: "disponivel" },
-        reserved: { label: "Reservado", className: "pendente" },
-        sold: { label: "Vendido", className: "vendido" }
+        available: {
+            label: "Disponível",
+            className: "disponivel"
+        },
+        reserved: {
+            label: "Reservado",
+            className: "pendente"
+        },
+        sold: {
+            label: "Vendido",
+            className: "vendido"
+        }
     };
 
     return statuses[status] || {
@@ -241,7 +261,9 @@ function updateReservationTimers() {
             `Expira em ${minutes}m ${String(seconds).padStart(2, "0")}s`;
     });
 
-    if (expired && !loadingProducts) loadProducts();
+    if (expired && !loadingProducts) {
+        loadProducts();
+    }
 }
 
 function startReservationTimer() {
@@ -264,18 +286,29 @@ function startReservationTimer() {
 
 function renderProducts() {
     const container = $("products-table");
+
     if (!container) return;
 
     if (!products.length) {
         container.innerHTML = `
-            <p class="empty-state">Nenhum produto encontrado no catálogo.</p>
+            <p class="empty-state">
+                Nenhum produto encontrado no catálogo.
+            </p>
         `;
         return;
     }
 
-    const available = products.filter(p => p.status === "available").length;
-    const reserved = products.filter(p => p.status === "reserved").length;
-    const sold = products.filter(p => p.status === "sold").length;
+    const available = products.filter(
+        p => p.status === "available"
+    ).length;
+
+    const reserved = products.filter(
+        p => p.status === "reserved"
+    ).length;
+
+    const sold = products.filter(
+        p => p.status === "sold"
+    ).length;
 
     const rows = products.map(product => {
         const number = String(
@@ -297,12 +330,18 @@ function renderProducts() {
         return `
             <tr>
                 <td>${escapeHTML(number)}</td>
-                <td>${escapeHTML(product.name || `Produto ${number}`)}</td>
+
+                <td>
+                    ${escapeHTML(product.name || `Produto ${number}`)}
+                </td>
+
                 <td>${money(product.price_cents)}</td>
+
                 <td>
                     <span class="status ${status.className}">
                         ${status.label}
                     </span>
+
                     ${reservationInfo}
                 </td>
             </tr>
@@ -311,13 +350,30 @@ function renderProducts() {
 
     container.innerHTML = `
         <div class="catalog-info">
-            <p>Produtos com preços definidos exclusivamente pela plataforma.</p>
+            <p>
+                Produtos com preços definidos exclusivamente pela plataforma.
+            </p>
 
             <div class="catalog-summary">
-                <div><strong>${products.length}</strong><span>Total</span></div>
-                <div><strong>${available}</strong><span>Disponíveis</span></div>
-                <div><strong>${reserved}</strong><span>Reservados</span></div>
-                <div><strong>${sold}</strong><span>Vendidos</span></div>
+                <div>
+                    <strong>${products.length}</strong>
+                    <span>Total</span>
+                </div>
+
+                <div>
+                    <strong>${available}</strong>
+                    <span>Disponíveis</span>
+                </div>
+
+                <div>
+                    <strong>${reserved}</strong>
+                    <span>Reservados</span>
+                </div>
+
+                <div>
+                    <strong>${sold}</strong>
+                    <span>Vendidos</span>
+                </div>
             </div>
         </div>
 
@@ -331,6 +387,7 @@ function renderProducts() {
                         <th>Situação</th>
                     </tr>
                 </thead>
+
                 <tbody>${rows}</tbody>
             </table>
         </div>
@@ -365,7 +422,9 @@ async function loadOrders() {
     } catch (error) {
         if ($("orders-table")) {
             $("orders-table").innerHTML = `
-                <p class="empty-state">${escapeHTML(error.message)}</p>
+                <p class="empty-state">
+                    ${escapeHTML(error.message)}
+                </p>
             `;
         }
     } finally {
@@ -392,16 +451,25 @@ function statusLabel(status) {
 function statusClass(status) {
     if (status === "paid") return "pago";
     if (status === "cancelled") return "cancelado";
+
     return "pendente";
 }
+
+/* ============================================================
+   VALORES DOS PEDIDOS
+   ============================================================ */
 
 /*
  * Os valores da API são armazenados em centavos.
  * Não converter para reais antes de fazer os cálculos.
  */
+
 function getOrderTotalCents(order) {
     const value = Number(order.total_cents ?? 0);
-    return Number.isFinite(value) ? Math.max(0, Math.round(value)) : 0;
+
+    return Number.isFinite(value)
+        ? Math.max(0, Math.round(value))
+        : 0;
 }
 
 function getOrderTotal(order) {
@@ -409,40 +477,62 @@ function getOrderTotal(order) {
 }
 
 function getCustomerName(order) {
-    return order.customer_name || order.customerName || "Cliente";
+    return order.customer_name ||
+        order.customerName ||
+        "Cliente";
 }
 
 function getCustomerPhone(order) {
-    return order.customer_phone || order.customerPhone || "";
+    return order.customer_phone ||
+        order.customerPhone ||
+        "";
 }
+
+/* ============================================================
+   DATAS E HORÁRIOS
+   ============================================================ */
+
 /*
-function formatOrderDate(value) {
-    if (!value) return "Data não informada";
+ * O SQLite utiliza o formato:
+ * YYYY-MM-DD HH:mm:ss
+ *
+ * CURRENT_TIMESTAMP retorna UTC.
+ * Por isso, acrescentamos Z para informar ao JavaScript
+ * que a data recebida está em UTC.
+ */
 
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) return String(value);
-
-    return date.toLocaleString("pt-BR");
-}
-*/
-
-function formatOrderDate(value) {
-    if (!value) return "Data não informada";
+function parseOrderDate(value) {
+    if (!value) return null;
 
     const raw = String(value).trim();
 
     let date;
 
-    // Datas do SQLite: YYYY-MM-DD HH:mm:ss (UTC)
-    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(raw)) {
+    const sqliteDatePattern =
+        /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/;
+
+    if (sqliteDatePattern.test(raw)) {
         date = new Date(raw.replace(" ", "T") + "Z");
     } else {
         date = new Date(raw);
     }
 
     if (Number.isNaN(date.getTime())) {
-        return raw;
+        return null;
+    }
+
+    return date;
+}
+
+function formatOrderDate(value) {
+    if (!value) {
+        return "Data não informada";
+    }
+
+    const date = parseOrderDate(value);
+
+    if (!date) {
+        return String(value);
     }
 
     return date.toLocaleString("pt-BR", {
@@ -456,6 +546,9 @@ function formatOrderDate(value) {
     });
 }
 
+/* ============================================================
+   PAGAMENTO
+   ============================================================ */
 
 function getPaymentMethod(order) {
     const method = String(
@@ -471,18 +564,32 @@ function getPaymentMethod(order) {
 }
 
 function renderOrderItems(order) {
-    const items = Array.isArray(order.items) ? order.items : [];
+    const items = Array.isArray(order.items)
+        ? order.items
+        : [];
 
     if (!items.length) {
-        return `<span class="empty-state">Nenhum produto registrado neste pedido.</span>`;
+        return `
+            <span class="empty-state">
+                Nenhum produto registrado neste pedido.
+            </span>
+        `;
     }
 
     return `
         <div class="order-products">
             ${items.map(item => {
                 const name = item.product_name || "Produto";
-                const quantity = Math.max(1, Number(item.quantity || 1));
-                const unitPrice = Number(item.unit_price_cents || 0);
+
+                const quantity = Math.max(
+                    1,
+                    Number(item.quantity || 1)
+                );
+
+                const unitPrice = Number(
+                    item.unit_price_cents || 0
+                );
+
                 const subtotal = unitPrice * quantity;
 
                 return `
@@ -491,6 +598,7 @@ function renderOrderItems(order) {
                             <strong>${escapeHTML(name)}</strong>
                             <small>Quantidade: ${quantity}</small>
                         </div>
+
                         <div class="order-product-price">
                             ${money(unitPrice)} cada
                             <strong>${money(subtotal)}</strong>
@@ -503,7 +611,9 @@ function renderOrderItems(order) {
 }
 
 function findOrderById(id) {
-    return orders.find(order => String(order.id) === String(id));
+    return orders.find(
+        order => String(order.id) === String(id)
+    );
 }
 
 /* ============================================================
@@ -538,9 +648,10 @@ function calculateFinancialSummary() {
         0
     );
 
-    const commissionRate = grossCents > COMMISSION_LIMIT_CENTS
-        ? COMMISSION_ABOVE_RATE
-        : COMMISSION_BELOW_RATE;
+    const commissionRate =
+        grossCents > COMMISSION_LIMIT_CENTS
+            ? COMMISSION_ABOVE_RATE
+            : COMMISSION_BELOW_RATE;
 
     const commissionCents = Math.round(
         grossCents * commissionRate
@@ -568,7 +679,8 @@ function renderFinancialSummary() {
     const summary = calculateFinancialSummary();
 
     if ($("gross-sales")) {
-        $("gross-sales").textContent = money(summary.grossCents);
+        $("gross-sales").textContent =
+            money(summary.grossCents);
     }
 
     if ($("platform-commission")) {
@@ -577,7 +689,8 @@ function renderFinancialSummary() {
     }
 
     if ($("net-sales")) {
-        $("net-sales").textContent = money(summary.netCents);
+        $("net-sales").textContent =
+            money(summary.netCents);
     }
 
     if ($("average-ticket")) {
@@ -586,7 +699,8 @@ function renderFinancialSummary() {
     }
 
     if ($("pending-sales")) {
-        $("pending-sales").textContent = money(summary.pendingCents);
+        $("pending-sales").textContent =
+            money(summary.pendingCents);
     }
 
     if ($("commission-rate")) {
@@ -626,12 +740,20 @@ function normalizeWhatsAppPhone(phone) {
 }
 
 function createWhatsAppMessage(order) {
-    const items = Array.isArray(order.items) ? order.items : [];
+    const items = Array.isArray(order.items)
+        ? order.items
+        : [];
 
     const lines = items.map(item => {
         const name = item.product_name || "Produto";
-        const quantity = Math.max(1, Number(item.quantity || 1));
-        const subtotal = Number(item.unit_price_cents || 0) * quantity;
+
+        const quantity = Math.max(
+            1,
+            Number(item.quantity || 1)
+        );
+
+        const subtotal =
+            Number(item.unit_price_cents || 0) * quantity;
 
         return `• ${name} | Qtd: ${quantity} | ${money(subtotal)}`;
     });
@@ -644,7 +766,10 @@ function createWhatsAppMessage(order) {
             ? "Pedido cancelado"
             : "Aguardando confirmação do pagamento";
 
-    const storeName = sellerData.storeName || sellerData.name || "Nossa loja";
+    const storeName =
+        sellerData.storeName ||
+        sellerData.name ||
+        "Nossa loja";
 
     return [
         `Olá, ${getCustomerName(order)}!`,
@@ -666,7 +791,9 @@ function createWhatsAppMessage(order) {
 }
 
 function sendOrderWhatsApp(order) {
-    const phone = normalizeWhatsAppPhone(getCustomerPhone(order));
+    const phone = normalizeWhatsAppPhone(
+        getCustomerPhone(order)
+    );
 
     if (!phone) {
         alert("O número do cliente não foi informado corretamente.");
@@ -679,7 +806,9 @@ function sendOrderWhatsApp(order) {
     const whatsappWindow = window.open(url, "_blank");
 
     if (!whatsappWindow) {
-        alert("O navegador bloqueou a abertura do WhatsApp. Permita pop-ups.");
+        alert(
+            "O navegador bloqueou a abertura do WhatsApp. Permita pop-ups."
+        );
     }
 }
 
@@ -691,17 +820,29 @@ function printOrder(order) {
     const printWindow = window.open("", "_blank");
 
     if (!printWindow) {
-        alert("O navegador bloqueou a janela de impressão. Permita pop-ups.");
+        alert(
+            "O navegador bloqueou a janela de impressão. Permita pop-ups."
+        );
         return;
     }
 
-    const items = Array.isArray(order.items) ? order.items : [];
+    const items = Array.isArray(order.items)
+        ? order.items
+        : [];
 
     const productsHTML = items.length
         ? items.map(item => {
             const name = item.product_name || "Produto";
-            const quantity = Math.max(1, Number(item.quantity || 1));
-            const unitPrice = Number(item.unit_price_cents || 0);
+
+            const quantity = Math.max(
+                1,
+                Number(item.quantity || 1)
+            );
+
+            const unitPrice = Number(
+                item.unit_price_cents || 0
+            );
+
             const subtotal = unitPrice * quantity;
 
             return `
@@ -713,10 +854,18 @@ function printOrder(order) {
                 </tr>
             `;
         }).join("")
-        : `<tr><td colspan="4">Nenhum produto informado.</td></tr>`;
+        : `
+            <tr>
+                <td colspan="4">Nenhum produto informado.</td>
+            </tr>
+        `;
 
     const status = getOrderStatus(order);
-    const storeName = sellerData.storeName || sellerData.name || "Minha Loja";
+
+    const storeName =
+        sellerData.storeName ||
+        sellerData.name ||
+        "Minha Loja";
 
     const html = `
         <!DOCTYPE html>
@@ -724,79 +873,121 @@ function printOrder(order) {
         <head>
             <meta charset="UTF-8">
             <title>Pedido #${escapeHTML(order.id)}</title>
+
             <style>
-                * { box-sizing: border-box; }
+                * {
+                    box-sizing: border-box;
+                }
+
                 body {
                     font-family: Arial, sans-serif;
                     color: #222;
                     margin: 30px;
                     font-size: 14px;
                 }
-                .receipt { max-width: 750px; margin: auto; }
+
+                .receipt {
+                    max-width: 750px;
+                    margin: auto;
+                }
+
                 .header {
                     text-align: center;
                     border-bottom: 2px solid #222;
                     padding-bottom: 15px;
                     margin-bottom: 20px;
                 }
-                .header h1 { margin: 0 0 8px; }
+
+                .header h1 {
+                    margin: 0 0 8px;
+                }
+
                 .order-number {
                     font-size: 22px;
                     font-weight: bold;
                     margin: 20px 0 5px;
                 }
-                .info { margin: 20px 0; line-height: 1.9; }
+
+                .info {
+                    margin: 20px 0;
+                    line-height: 1.9;
+                }
+
                 table {
                     width: 100%;
                     border-collapse: collapse;
                     margin-top: 15px;
                 }
+
                 th, td {
                     border: 1px solid #ccc;
                     padding: 10px;
                     text-align: left;
                 }
-                th { background: #eee; }
+
+                th {
+                    background: #eee;
+                }
+
                 .total {
                     text-align: right;
                     font-size: 22px;
                     font-weight: bold;
                     margin-top: 20px;
                 }
+
                 .payment {
                     margin-top: 20px;
                     padding: 12px;
                     border: 1px solid #ccc;
                 }
+
                 .footer {
                     text-align: center;
                     margin-top: 40px;
                     border-top: 1px solid #ccc;
                     padding-top: 15px;
                 }
+
                 @media print {
-                    body { margin: 10mm; }
+                    body {
+                        margin: 10mm;
+                    }
                 }
             </style>
         </head>
+
         <body>
             <main class="receipt">
+
                 <header class="header">
                     <h1>${escapeHTML(storeName)}</h1>
                     <p>Comprovante do pedido</p>
                 </header>
 
-                <div class="order-number">PEDIDO #${escapeHTML(order.id)}</div>
-                <div>Data: ${escapeHTML(formatOrderDate(order.created_at))}</div>
+                <div class="order-number">
+                    PEDIDO #${escapeHTML(order.id)}
+                </div>
+
+                <div>
+                    Data: ${escapeHTML(formatOrderDate(order.created_at))}
+                </div>
 
                 <section class="info">
                     <strong>INFORMAÇÕES DO CLIENTE</strong><br>
-                    Cliente: ${escapeHTML(getCustomerName(order))}<br>
-                    WhatsApp: ${escapeHTML(getCustomerPhone(order) || "Não informado")}<br>
-                    Forma de pagamento: ${escapeHTML(getPaymentMethod(order))}
+
+                    Cliente:
+                    ${escapeHTML(getCustomerName(order))}<br>
+
+                    WhatsApp:
+                    ${escapeHTML(getCustomerPhone(order) || "Não informado")}<br>
+
+                    Forma de pagamento:
+                    ${escapeHTML(getPaymentMethod(order))}
                 </section>
 
                 <strong>PRODUTOS DO PEDIDO</strong>
+
                 <table>
                     <thead>
                         <tr>
@@ -806,14 +997,18 @@ function printOrder(order) {
                             <th>Subtotal</th>
                         </tr>
                     </thead>
+
                     <tbody>${productsHTML}</tbody>
                 </table>
 
-                <div class="total">TOTAL: ${escapeHTML(getOrderTotal(order))}</div>
+                <div class="total">
+                    TOTAL: ${escapeHTML(getOrderTotal(order))}
+                </div>
 
                 <div class="payment">
                     <strong>Situação do pagamento:</strong>
                     ${escapeHTML(statusLabel(status))}
+
                     <p>
                         ${
                             status === "paid"
@@ -829,6 +1024,7 @@ function printOrder(order) {
                     Obrigado pela preferência!<br>
                     ${escapeHTML(storeName)}
                 </footer>
+
             </main>
 
             <script>
@@ -852,6 +1048,7 @@ function printOrder(order) {
 
 function renderOrders() {
     const container = $("orders-table");
+
     if (!container) return;
 
     if (!orders.length) {
@@ -861,17 +1058,26 @@ function renderOrders() {
         return;
     }
 
-    const sortedOrders = [...orders].sort((a, b) =>
-        new Date(b.created_at || 0) - new Date(a.created_at || 0)
-    );
+    // Ordenar os pedidos pela data real, mais recente primeiro.
+    const sortedOrders = [...orders].sort((a, b) => {
+        const dateA = parseOrderDate(a.created_at)?.getTime() || 0;
+        const dateB = parseOrderDate(b.created_at)?.getTime() || 0;
+
+        return dateB - dateA;
+    });
 
     const cards = sortedOrders.map(order => {
         const status = getOrderStatus(order);
         const id = order.id;
+
         const canUpdate = status === "pending";
+
         const customerName = getCustomerName(order);
         const customerPhone = getCustomerPhone(order);
-        const phoneAvailable = Boolean(normalizeWhatsAppPhone(customerPhone));
+
+        const phoneAvailable = Boolean(
+            normalizeWhatsAppPhone(customerPhone)
+        );
 
         const actions = canUpdate
             ? `
@@ -889,7 +1095,11 @@ function renderOrders() {
                     Cancelar pedido
                 </button>
             `
-            : `<span class="order-finished">Pedido finalizado</span>`;
+            : `
+                <span class="order-finished">
+                    Pedido finalizado
+                </span>
+            `;
 
         return `
             <article class="customer-order">
@@ -897,7 +1107,10 @@ function renderOrders() {
                 <div class="customer-order-header">
                     <div>
                         <h3>Pedido #${escapeHTML(id)}</h3>
-                        <small>${escapeHTML(formatOrderDate(order.created_at))}</small>
+
+                        <small>
+                            ${escapeHTML(formatOrderDate(order.created_at))}
+                        </small>
                     </div>
 
                     <span class="status ${statusClass(status)}">
@@ -906,6 +1119,7 @@ function renderOrders() {
                 </div>
 
                 <div class="customer-information">
+
                     <div>
                         <small>Cliente</small>
                         <strong>${escapeHTML(customerName)}</strong>
@@ -913,13 +1127,18 @@ function renderOrders() {
 
                     <div>
                         <small>WhatsApp</small>
-                        <strong>${escapeHTML(customerPhone || "Não informado")}</strong>
+                        <strong>
+                            ${escapeHTML(customerPhone || "Não informado")}
+                        </strong>
                     </div>
 
                     <div>
                         <small>Forma de pagamento</small>
-                        <strong>${escapeHTML(getPaymentMethod(order))}</strong>
+                        <strong>
+                            ${escapeHTML(getPaymentMethod(order))}
+                        </strong>
                     </div>
+
                 </div>
 
                 <div class="customer-purchased-products">
@@ -928,9 +1147,13 @@ function renderOrders() {
                 </div>
 
                 <div class="customer-order-footer">
+
                     <div>
                         <small>Total do pedido</small>
-                        <strong class="order-total">${getOrderTotal(order)}</strong>
+
+                        <strong class="order-total">
+                            ${getOrderTotal(order)}
+                        </strong>
                     </div>
 
                     <div class="order-actions">
@@ -947,7 +1170,9 @@ function renderOrders() {
                             data-order-action="whatsapp"
                             data-id="${escapeHTML(id)}"
                             ${phoneAvailable ? "" : "disabled"}
-                            title="${phoneAvailable ? "Enviar pelo WhatsApp" : "WhatsApp não informado ou inválido"}">
+                            title="${phoneAvailable
+                                ? "Enviar pelo WhatsApp"
+                                : "WhatsApp não informado ou inválido"}">
                             💬 WhatsApp
                         </button>
 
@@ -955,12 +1180,15 @@ function renderOrders() {
 
                     </div>
                 </div>
+
             </article>
         `;
     }).join("");
 
     container.innerHTML = `
-        <div class="customer-orders-list">${cards}</div>
+        <div class="customer-orders-list">
+            ${cards}
+        </div>
     `;
 }
 
@@ -970,6 +1198,7 @@ function renderOrders() {
 
 function renderTopCustomers() {
     const container = $("top-customers");
+
     if (!container) return;
 
     const customers = new Map();
@@ -979,6 +1208,7 @@ function renderTopCustomers() {
 
         const name = getCustomerName(order);
         const phone = getCustomerPhone(order);
+
         const phoneKey = String(phone || "").replace(/\D/g, "");
 
         const key = phoneKey
@@ -1015,12 +1245,19 @@ function renderTopCustomers() {
 
     container.innerHTML = `
         <div class="top-customers-list">
+
             ${ranking.map((customer, index) => `
                 <div class="top-customer">
-                    <div class="ranking-position">${index + 1}º</div>
+
+                    <div class="ranking-position">
+                        ${index + 1}º
+                    </div>
 
                     <div class="ranking-customer-info">
-                        <strong>${escapeHTML(customer.name)}</strong>
+                        <strong>
+                            ${escapeHTML(customer.name)}
+                        </strong>
+
                         <small>
                             ${escapeHTML(customer.phone || "Sem WhatsApp")}
                             · ${customer.purchases}
@@ -1031,8 +1268,10 @@ function renderTopCustomers() {
                     <strong class="ranking-value">
                         ${money(customer.total)}
                     </strong>
+
                 </div>
             `).join("")}
+
         </div>
     `;
 }
@@ -1042,7 +1281,9 @@ function renderTopCustomers() {
    ============================================================ */
 
 $("orders-table")?.addEventListener("click", async event => {
-    const button = event.target.closest("button[data-order-action]");
+    const button = event.target.closest(
+        "button[data-order-action]"
+    );
 
     if (!button || button.disabled) return;
 
@@ -1069,11 +1310,15 @@ $("orders-table")?.addEventListener("click", async event => {
     }
 
     if (action === "paid") {
-        if (!confirm("Confirma que recebeu o pagamento deste pedido?")) {
+        if (!confirm(
+            "Confirma que recebeu o pagamento deste pedido?"
+        )) {
             return;
         }
     } else if (action === "cancelled") {
-        if (!confirm("Deseja cancelar este pedido e liberar os produtos?")) {
+        if (!confirm(
+            "Deseja cancelar este pedido e liberar os produtos?"
+        )) {
             return;
         }
     } else {
@@ -1087,7 +1332,9 @@ $("orders-table")?.addEventListener("click", async event => {
             `/api/orders/${encodeURIComponent(id)}/payment`,
             {
                 method: "PATCH",
-                body: JSON.stringify({ status: action })
+                body: JSON.stringify({
+                    status: action
+                })
             }
         );
 
@@ -1114,23 +1361,31 @@ $("orders-table")?.addEventListener("click", async event => {
 
 function renderRecentOrders() {
     const container = $("recent-orders");
+
     if (!container) return;
 
+    // Ordenar corretamente usando a mesma função de datas.
     const recent = [...orders]
-        .sort((a, b) =>
-            new Date(b.created_at || 0) - new Date(a.created_at || 0)
-        )
+        .sort((a, b) => {
+            const dateA = parseOrderDate(a.created_at)?.getTime() || 0;
+            const dateB = parseOrderDate(b.created_at)?.getTime() || 0;
+
+            return dateB - dateA;
+        })
         .slice(0, 5);
 
     if (!recent.length) {
         container.innerHTML = `
-            <p class="empty-state">Nenhum pedido recebido.</p>
+            <p class="empty-state">
+                Nenhum pedido recebido.
+            </p>
         `;
         return;
     }
 
     container.innerHTML = `
         <div class="table-responsive">
+
             <table>
                 <thead>
                     <tr>
@@ -1140,6 +1395,7 @@ function renderRecentOrders() {
                         <th>Status</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     ${recent.map(order => {
                         const status = getOrderStatus(order);
@@ -1147,8 +1403,15 @@ function renderRecentOrders() {
                         return `
                             <tr>
                                 <td>#${escapeHTML(order.id)}</td>
-                                <td>${escapeHTML(getCustomerName(order))}</td>
-                                <td>${getOrderTotal(order)}</td>
+
+                                <td>
+                                    ${escapeHTML(getCustomerName(order))}
+                                </td>
+
+                                <td>
+                                    ${getOrderTotal(order)}
+                                </td>
+
                                 <td>
                                     <span class="status ${statusClass(status)}">
                                         ${escapeHTML(statusLabel(status))}
@@ -1159,6 +1422,7 @@ function renderRecentOrders() {
                     }).join("")}
                 </tbody>
             </table>
+
         </div>
     `;
 }
@@ -1168,16 +1432,37 @@ function renderRecentOrders() {
    ============================================================ */
 
 function updateDashboard() {
-    const available = products.filter(p => p.status === "available").length;
-    const reserved = products.filter(p => p.status === "reserved").length;
-    const sold = products.filter(p => p.status === "sold").length;
+    const available = products.filter(
+        p => p.status === "available"
+    ).length;
 
-    if ($("total-products")) $("total-products").textContent = products.length;
-    if ($("available-products")) $("available-products").textContent = available;
-    if ($("reserved-products")) $("reserved-products").textContent = reserved;
-    if ($("sold-products")) $("sold-products").textContent = sold;
+    const reserved = products.filter(
+        p => p.status === "reserved"
+    ).length;
 
-    if ($("total-orders")) $("total-orders").textContent = orders.length;
+    const sold = products.filter(
+        p => p.status === "sold"
+    ).length;
+
+    if ($("total-products")) {
+        $("total-products").textContent = products.length;
+    }
+
+    if ($("available-products")) {
+        $("available-products").textContent = available;
+    }
+
+    if ($("reserved-products")) {
+        $("reserved-products").textContent = reserved;
+    }
+
+    if ($("sold-products")) {
+        $("sold-products").textContent = sold;
+    }
+
+    if ($("total-orders")) {
+        $("total-orders").textContent = orders.length;
+    }
 
     const pending = orders.filter(order =>
         getOrderStatus(order) === "pending"
@@ -1187,8 +1472,13 @@ function updateDashboard() {
         getOrderStatus(order) === "paid"
     );
 
-    if ($("pending-orders")) $("pending-orders").textContent = pending.length;
-    if ($("paid-orders")) $("paid-orders").textContent = paid.length;
+    if ($("pending-orders")) {
+        $("pending-orders").textContent = pending.length;
+    }
+
+    if ($("paid-orders")) {
+        $("paid-orders").textContent = paid.length;
+    }
 
     renderFinancialSummary();
 }
@@ -1199,7 +1489,10 @@ function updateDashboard() {
 
 if ($("refresh-button")) {
     $("refresh-button").addEventListener("click", async () => {
-        await Promise.all([loadProducts(), loadOrders()]);
+        await Promise.all([
+            loadProducts(),
+            loadOrders()
+        ]);
     });
 }
 
