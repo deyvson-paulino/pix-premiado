@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do vendedor | PIX Plataforma</title>
+    <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>PIX Plataforma</h2>
+        <p class="seller-label" id="seller-name">Vendedor</p>
+
+        <nav>
+            <button class="active" data-section="overview" type="button">Visão geral</button>
+            <button data-section="products" type="button">Meu catálogo</button>
+            <button data-section="orders" type="button">Pedidos</button>
+        </nav>
+
+        <button class="logout-button" id="logout-button" type="button">
+            Sair da conta
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Visão geral</h1>
+                <p>Gerencie sua loja e acompanhe seus pedidos.</p>
+            </div>
+
+            <a href="index.html"
+               id="public-store-link"
+               class="store-link"
+               target="_blank"
+               rel="noopener">
+                Ver minha loja
+            </a>
+        </header>
+
+        <!-- VISÃO GERAL -->
+        <section id="section-overview" class="section active">
+
+            <h2>Resumo do catálogo e dos pedidos</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total de produtos</span>
+                    <strong id="total-products">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Disponíveis</span>
+                    <strong id="available-products">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Reservados</span>
+                    <strong id="reserved-products">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Vendidos</span>
+                    <strong id="sold-products">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total de pedidos</span>
+                    <strong id="total-orders">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pedidos pendentes</span>
+                    <strong id="pending-orders">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pedidos pagos</span>
+                    <strong id="paid-orders">0</strong>
+                </div>
+
+            </div>
+
+            <!-- RESUMO FINANCEIRO -->
+            <div class="panel-card financial-panel">
+
+                <h2>Resumo financeiro das vendas</h2>
+
+                <p>
+                    Valores calculados com base nos pedidos cujo pagamento
+                    foi confirmado.
+                </p>
+
+                <div class="stats-grid financial-grid">
+
+                    <div class="stat-card">
+                        <span>Vendas brutas</span>
+                        <strong id="gross-sales">R$ 0,00</strong>
+                        <small>Total dos pedidos pagos</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Comissão da plataforma</span>
+                        <strong id="platform-commission">R$ 0,00</strong>
+                        <small id="commission-rate">Taxa aplicada: 5%</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Vendas líquidas</span>
+                        <strong id="net-sales">R$ 0,00</strong>
+                        <small>Bruto menos comissão</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Ticket médio bruto</span>
+                        <strong id="average-ticket">R$ 0,00</strong>
+                        <small>Valor médio por pedido pago</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Vendas pendentes</span>
+                        <strong id="pending-sales">R$ 0,00</strong>
+                        <small>Pedidos aguardando pagamento</small>
+                    </div>
+
+                </div>
+
+                <p id="commission-explanation" class="financial-note">
+                    Comissão de 5% até R$ 3.569,00 em vendas brutas.
+                    Acima desse valor, a comissão será de 10%.
+                </p>
+
+            </div>
+
+            <!-- RANKING -->
+            <div class="panel-card">
+                <h2>🏆 Ranking dos 3 melhores clientes</h2>
+
+                <div id="top-customers">
+                    Carregando ranking...
+                </div>
+            </div>
+
+            <!-- PEDIDOS RECENTES -->
+            <div class="panel-card">
+                <h2>Pedidos recentes</h2>
+
+                <div id="recent-orders">
+                    <p class="empty-state">Carregando pedidos...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+        <section id="section-products" class="section">
+
+            <div class="toolbar">
+                <div>
+                    <h2>Meu catálogo</h2>
+                    <p>
+                        Consulte seus 100 produtos e acompanhe
+                        a situação de cada um.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Informações importantes</h2>
+
+                <p>Seu catálogo é criado automaticamente pela plataforma.</p>
+                <p>Os produtos são numerados de 001 até 100.</p>
+                <p>Os preços são definidos pela plataforma e não podem ser alterados pelo vendedor.</p>
+                <p>Produtos reservados ficam temporariamente indisponíveis durante 15 minutos.</p>
+                <p>Após a confirmação do pagamento, o produto passa para a situação de vendido.</p>
+            </div>
+
+            <div class="panel-card">
+                <div id="products-table">
+                    <p class="empty-state">Carregando catálogo...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PEDIDOS -->
+        <section id="section-orders" class="section">
+
+            <div class="panel-card">
+                <h2>Histórico de pedidos</h2>
+
+                <p>
+                    Consulte os pedidos recebidos e atualize
+                    a situação dos pagamentos.
+                </p>
+
+                <div id="orders-table">
+                    <p class="empty-state">Carregando pedidos...</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="painel.js"></script>
+</body>
+</html>
