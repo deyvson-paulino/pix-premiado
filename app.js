@@ -318,7 +318,7 @@ setInterval(() => {
 // ============================================================
 // 9. MOSTRAR CARRINHO
 // ============================================================
-
+/*
 function renderCart() {
     const container = $("cart");
 
@@ -369,6 +369,60 @@ function renderCart() {
     $("total").textContent = brl(total);
 
     const checkoutButton = $("checkout").querySelector(
+        'button[type="submit"], button:not([type])'
+    );
+
+    if (checkoutButton) {
+        checkoutButton.disabled =
+            s.cart.length === 0 || s.checkingOut;
+    }
+}
+*/
+
+function renderCart() {
+    const container = $("cart");
+    const totalElement = $("total");
+
+    if (!container || !totalElement) return;
+
+    container.replaceChildren();
+
+    if (!s.cart.length) {
+        container.textContent = "Carrinho vazio.";
+    }
+
+    s.cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const price = document.createElement("span");
+        price.textContent = brl(Number(item.price) || 0);
+
+        const timer = document.createElement("span");
+        timer.className = "reservation-timer";
+        timer.textContent =
+            "Tempo restante: " +
+            formatRemaining(Number(item.expiresAt) - Date.now());
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remover";
+        remove.onclick = () => removeFromCart(item);
+
+        row.append(name, price, timer, remove);
+        container.append(row);
+    });
+
+    const total = s.cart.reduce((sum, item) => {
+        return sum + (Number(item.price) || 0);
+    }, 0);
+
+    totalElement.textContent = brl(total);
+
+    const checkoutButton = $("checkout")?.querySelector(
         'button[type="submit"], button:not([type])'
     );
 
