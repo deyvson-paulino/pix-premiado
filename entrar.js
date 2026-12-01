@@ -1,6 +1,8 @@
 "use strict";
 
-const API_URL = window.location.origin;
+const API_URL = "https://nose-highways-agency-butler.trycloudflare.com";
+
+/*const API_URL = window.location.origin;*/
 
 const loginForm = document.getElementById("login-form");
 const registerForm = document.getElementById("register-form");
