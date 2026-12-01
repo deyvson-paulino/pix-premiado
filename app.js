@@ -188,11 +188,11 @@ async function reserveProduct(product, button) {
         }
 
         s.cart.push({
-            id: data.product.id,
+            id: Number(data.product.id),
             name: data.product.name,
-            price: data.product.price_cents,
+            price: Number(data.product.price_cents),
             reservationToken: data.reservationToken,
-            expiresAt: data.expiresAt
+            expiresAt: Number(data.expiresAt)
         });
 
         // Retira o produto da vitrine pública.
