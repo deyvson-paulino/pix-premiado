@@ -27,8 +27,14 @@ const brl = cents =>
 // 2. REQUISIÇÕES
 // ============================================================
 
+const API_BASE = "https://nose-highways-agency-butler.trycloudflare.com";
+
 async function api(url, options = {}) {
-    const response = await fetch(url, options);
+    const apiUrl = new URL(url, API_BASE).toString();
+    const response = await fetch(apiUrl, options);
+    
+    /*async function api(url, options = {}) {
+    const response = await fetch(url, options);*/
 
     let data;
 
