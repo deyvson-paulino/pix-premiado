@@ -141,7 +141,7 @@ function renderProducts() {
 
         const price = document.createElement("div");
         price.className = "price";
-        price.textContent = brl(product.price_cents);
+        price.textContent = brl(Number(product.price_cents));
 
         const button = document.createElement("button");
         button.type = "button";
@@ -190,7 +190,7 @@ async function reserveProduct(product, button) {
         s.cart.push({
             id: Number(data.product.id),
             name: data.product.name,
-            price: Number(data.product.price_cents),
+            price: Number(data.product.priceCents),
             reservationToken: data.reservationToken,
             expiresAt: Number(data.expiresAt)
         });
