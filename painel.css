@@ -1,0 +1,952 @@
+
+/* ============================================================
+   PIX PLATAFORMA — ESTILOS GERAIS
+   ============================================================ */
+
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #243b63;
+    --primary-hover: #345486;
+    --sidebar: #17263f;
+
+    --background: #f3f5f9;
+    --surface: #ffffff;
+
+    --text: #202938;
+    --muted: #7b8493;
+    --border: #e8ecf2;
+
+    --success: #176b3a;
+    --success-bg: #d9f5e5;
+
+    --warning: #855d00;
+    --warning-bg: #fff0c2;
+
+    --danger: #a12622;
+    --danger-bg: #ffe0df;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+}
+
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, .08);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #536176;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-header h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: var(--muted);
+}
+
+.login-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.login-tabs button {
+    flex: 1;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #edf0f5;
+    color: #475569;
+}
+
+.login-tabs button.active {
+    background: var(--primary);
+    color: white;
+}
+
+.login-container form h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.login-container label,
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+.login-container input,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+}
+
+.login-container input:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #4269a8;
+    box-shadow: 0 0 0 3px rgba(66, 105, 168, .1);
+}
+
+.primary-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+}
+
+.primary-button:hover {
+    background: var(--primary-hover);
+}
+
+.message {
+    margin-top: 18px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.message.error {
+    color: #c62828;
+}
+
+.message.success {
+    color: #16834a;
+}
+
+
+/* ============================================================
+   ESTRUTURA DO PAINEL
+   ============================================================ */
+
+.dashboard {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+}
+
+.sidebar {
+    background: var(--sidebar);
+    color: white;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin: 0 10px 8px;
+}
+
+.sidebar .seller-label {
+    color: #aab8ce;
+    font-size: 13px;
+    margin: 0 10px 30px;
+    overflow-wrap: anywhere;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 8px;
+}
+
+.sidebar nav button,
+.logout-button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #d5deeb;
+    padding: 13px;
+    text-align: left;
+    border-radius: 8px;
+    transition: background .2s, color .2s;
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+    background: #30496f;
+    color: white;
+}
+
+.logout-button {
+    margin-top: auto;
+    padding-top: 25px;
+    color: #ffb4b4;
+}
+
+.logout-button:hover {
+    color: white;
+    background: rgba(255, 255, 255, .08);
+}
+
+.main-content {
+    min-width: 0;
+    padding: 30px;
+}
+
+
+/* ============================================================
+   CABEÇALHO
+   ============================================================ */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.topbar p {
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.store-link {
+    display: inline-block;
+    padding: 11px 15px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.store-link:hover {
+    background: var(--primary-hover);
+}
+
+
+/* ============================================================
+   INDICADORES
+   ============================================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .05);
+}
+
+.stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   CARTÕES E SEÇÕES
+   ============================================================ */
+
+.panel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.panel-card h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.panel-card p {
+    color: #536176;
+    margin-bottom: 10px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.toolbar h2 {
+    font-size: 21px;
+}
+
+.toolbar p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+
+/* ============================================================
+   CATÁLOGO
+   ============================================================ */
+
+.catalog-info {
+    margin-bottom: 22px;
+}
+
+.catalog-info > p {
+    color: #536176;
+    margin-bottom: 10px;
+}
+
+.catalog-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.catalog-summary > div {
+    background: #f3f5f9;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.catalog-summary strong {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 3px;
+}
+
+.catalog-summary span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   TABELAS
+   ============================================================ */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 14px;
+}
+
+th {
+    color: #687589;
+    font-weight: bold;
+    background: #fafbfd;
+    white-space: nowrap;
+}
+
+td {
+    color: #344054;
+}
+
+tbody tr:hover {
+    background: #fafbfd;
+}
+
+td button {
+    margin: 2px;
+}
+
+
+/* ============================================================
+   SITUAÇÃO DOS PRODUTOS E PEDIDOS
+   ============================================================ */
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    background: #edf0f5;
+    color: #475569;
+}
+
+/* Produto disponível */
+
+.status.disponivel {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+/* Produto reservado */
+
+.status.pendente {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+/* Produto vendido */
+
+.status.vendido {
+    background: #dce8ff;
+    color: #244c91;
+}
+
+/* Pedido pago */
+
+.status.pago,
+.status.concluido {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+/* Pedido cancelado */
+
+.status.cancelado {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+
+/* ============================================================
+   CONTAGEM REGRESSIVA
+   ============================================================ */
+
+.reservation-countdown {
+    display: block;
+    margin-top: 6px;
+    color: #855d00;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+
+.action-button {
+    border: 0;
+    padding: 11px 15px;
+    border-radius: 8px;
+    color: white;
+    background: var(--primary);
+}
+
+.action-button:hover {
+    background: var(--primary-hover);
+}
+
+.secondary-button {
+    border: 1px solid #d8dee8;
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: white;
+    color: #344054;
+}
+
+.secondary-button:hover {
+    background: #f3f5f9;
+}
+
+.danger-button {
+    background: #b42318;
+    color: white;
+    border: 0;
+    padding: 8px 11px;
+    border-radius: 6px;
+}
+
+.danger-button:hover {
+    background: #912018;
+}
+
+
+/* ============================================================
+   ESTADOS VAZIOS
+   ============================================================ */
+
+.empty-state {
+    color: var(--muted);
+    padding: 20px 0;
+    text-align: center;
+}
+
+
+/* ============================================================
+   ACESSIBILIDADE E FOCO
+   ============================================================ */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #83a9e8;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE — TABLETS
+   ============================================================ */
+
+@media (max-width: 1000px) {
+
+    .dashboard {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE — CELULARES
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 18px;
+    }
+
+    .sidebar .seller-label {
+        margin-bottom: 18px;
+    }
+
+    .sidebar nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sidebar nav button {
+        text-align: center;
+        padding: 11px 6px;
+        font-size: 13px;
+    }
+
+    .logout-button {
+        margin-top: 12px;
+        padding: 11px;
+        text-align: center;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card strong {
+        font-size: 23px;
+    }
+
+    .catalog-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel-card {
+        padding: 16px;
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE — TELAS PEQUENAS
+   ============================================================ */
+
+@media (max-width: 400px) {
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .sidebar {
+        padding: 14px;
+    }
+
+    .sidebar nav {
+        gap: 5px;
+    }
+
+    .sidebar nav button {
+        font-size: 12px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .login-container {
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================
+   PEDIDOS AGRUPADOS POR CLIENTE
+========================================= */
+
+.customer-orders-list {
+    display: grid;
+    gap: 20px;
+}
+
+.customer-order {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 5px;
+}
+
+.customer-order-header,
+.customer-order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.customer-order-header h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.customer-order-header small,
+.customer-information small,
+.customer-order-footer small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.customer-information {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    padding: 18px 0;
+    margin-top: 15px;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.customer-information strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.customer-purchased-products {
+    padding: 18px 0;
+}
+
+.customer-purchased-products h4 {
+    margin-bottom: 12px;
+}
+
+.order-products {
+    display: grid;
+    gap: 10px;
+}
+
+.order-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.order-product small {
+    display: block;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.order-product-price {
+    text-align: right;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.order-product-price strong {
+    display: block;
+    margin-top: 4px;
+}
+
+.customer-order-footer {
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.order-total {
+    font-size: 20px;
+    color: #15803d;
+}
+
+.order-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 650px) {
+    .customer-information {
+        grid-template-columns: 1fr;
+    }
+
+    .order-product {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-product-price {
+        text-align: left;
+    }
+
+    .order-actions {
+        width: 100%;
+    }
+
+    .order-actions button {
+        flex: 1;
+    }
+}
+
+/* RANKING DOS CLIENTES */
+
+.top-customers-list {
+    display: grid;
+    gap: 12px;
+}
+
+.top-customer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.ranking-position {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--background);
+    font-weight: bold;
+}
+
+.ranking-customer-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ranking-customer-info strong,
+.ranking-customer-info small {
+    display: block;
+}
+
+.ranking-customer-info small {
+    color: var(--muted);
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.ranking-value {
+    white-space: nowrap;
+    color: #15803d;
+}
+
+@media (max-width: 500px) {
+    .top-customer {
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .ranking-value {
+        font-size: 13px;
+    }
+}
+
+
+/* AÇÕES DE IMPRESSÃO E WHATSAPP */
+
+.order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.order-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.order-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .order-actions {
+        width: 100%;
+    }
+
+    .order-actions button {
+        flex: 1 1 140px;
+    }
+}
