@@ -415,7 +415,7 @@ function getCustomerName(order) {
 function getCustomerPhone(order) {
     return order.customer_phone || order.customerPhone || "";
 }
-
+/*
 function formatOrderDate(value) {
     if (!value) return "Data não informada";
 
@@ -425,6 +425,37 @@ function formatOrderDate(value) {
 
     return date.toLocaleString("pt-BR");
 }
+*/
+
+function formatOrderDate(value) {
+    if (!value) return "Data não informada";
+
+    const raw = String(value).trim();
+
+    let date;
+
+    // Datas do SQLite: YYYY-MM-DD HH:mm:ss (UTC)
+    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(raw)) {
+        date = new Date(raw.replace(" ", "T") + "Z");
+    } else {
+        date = new Date(raw);
+    }
+
+    if (Number.isNaN(date.getTime())) {
+        return raw;
+    }
+
+    return date.toLocaleString("pt-BR", {
+        timeZone: "America/Recife",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+}
+
 
 function getPaymentMethod(order) {
     const method = String(
