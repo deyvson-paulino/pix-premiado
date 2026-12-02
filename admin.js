@@ -526,7 +526,7 @@ async function cancelOrder(orderId) {
         showMessage(error.message, "error");
     }
 }
-
+/*
 async function hideOrder(orderId) {
     if (!confirm(
         `Deseja ocultar o pedido #${orderId} da área do vendedor?`
@@ -545,6 +545,163 @@ async function hideOrder(orderId) {
         showMessage(error.message, "error");
     }
 }
+*/
+
+
+
+function askOrderReason(orderId, isPaid) {
+    return new Promise(resolve => {
+        const overlay = document.createElement("div");
+
+        overlay.style.cssText = `
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+            padding: 20px;
+        `;
+
+        const modal = document.createElement("div");
+
+        modal.style.cssText = `
+            background: white;
+            color: #222;
+            width: 100%;
+            max-width: 450px;
+            padding: 24px;
+            border-radius: 12px;
+            box-sizing: border-box;
+        `;
+
+        modal.innerHTML = `
+            <h3>Pedido #${orderId}</h3>
+            <p>${isPaid
+                ? "Informe o motivo do cancelamento e reembolso:"
+                : "Informe o motivo do cancelamento:"
+            }</p>
+
+            <textarea
+                id="order-reason-input"
+                placeholder="Digite o motivo aqui..."
+                rows="5"
+                style="
+                    width:100%;
+                    padding:12px;
+                    box-sizing:border-box;
+                    border:1px solid #ccc;
+                    border-radius:8px;
+                    font:inherit;
+                "
+            ></textarea>
+
+            <div style="
+                display:flex;
+                justify-content:flex-end;
+                gap:10px;
+                margin-top:15px;
+            ">
+                <button type="button" id="reason-cancel"
+                    class="btn secondary">Voltar</button>
+
+                <button type="button" id="reason-confirm"
+                    class="btn warning">Continuar</button>
+            </div>
+        `;
+
+        overlay.appendChild(modal);
+        document.body.appendChild(overlay);
+
+        const textarea = modal.querySelector("#order-reason-input");
+
+        textarea.focus();
+
+        modal.querySelector("#reason-cancel").onclick = () => {
+            overlay.remove();
+            resolve(null);
+        };
+
+        modal.querySelector("#reason-confirm").onclick = () => {
+            const reason = textarea.value.trim();
+
+            if (reason.length < 3) {
+                alert("Digite pelo menos 3 caracteres.");
+                textarea.focus();
+                return;
+            }
+
+            if (reason.length > 1000) {
+                alert("O motivo pode ter no máximo 1000 caracteres.");
+                textarea.focus();
+                return;
+            }
+
+            overlay.remove();
+            resolve(reason);
+        };
+    });
+}
+
+
+
+async function hideOrder(orderId) {
+    const order = (window.currentOrders || []).find(
+        item => Number(item.id) === Number(orderId)
+    );
+
+    if (!order) {
+        showMessage("Pedido não encontrado na lista.", "error");
+        return;
+    }
+
+    const isPaid = order.payment_status === "paid";
+
+    const reason = await askOrderReason(orderId, isPaid);
+
+    if (reason === null) return;
+
+    let refundConfirmed = false;
+
+    if (isPaid) {
+        refundConfirmed = confirm(
+            `REEMBOLSO DO PEDIDO #${orderId}\n\n` +
+            `Valor: ${money(order.total_cents)}\n\n` +
+            `O valor já foi devolvido ao cliente?\n\n` +
+            `Esta ação não realiza a transferência Pix.`
+        );
+
+        if (!refundConfirmed) return;
+
+    } else {
+        if (!confirm(
+            `Confirma cancelar o pedido #${orderId}?\n\n` +
+            `Os produtos voltarão ao estoque.`
+        )) return;
+    }
+
+    try {
+        const result = await apiRequest(`/orders/${orderId}/hide`, {
+            method: "PATCH",
+            body: JSON.stringify({
+                reason,
+                refundConfirmed
+            })
+        });
+
+        showMessage(result.message || "Operação concluída.");
+
+        await loadOrders();
+        await loadDashboard();
+        await loadCycles();
+
+    } catch (error) {
+        console.error("Erro ao processar pedido:", error);
+        showMessage(error.message, "error");
+    }
+}
+
 
 /* ============================================================
    CICLOS E RELATÓRIOS
