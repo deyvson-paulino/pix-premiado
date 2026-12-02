@@ -55,7 +55,9 @@ function statusText(status) {
         closed: "Encerrado",
         available: "Disponível",
         reserved: "Reservado",
-        sold: "Vendido"
+        sold: "Vendido",
+        blocked: "Bloqueado",
+        deleted: "Excluído"
     };
 
     return labels[status] || status || "—";
@@ -251,10 +253,17 @@ async function loadSellers() {
     try {
         const data = await apiRequest("/sellers");
 
-        sellersCache = data.sellers || [];
-
-        $("sellers-table").innerHTML = sellersCache.length
-            ? sellersCache.map(seller => `
+        sellersCache.map(seller => {
+            const deleted = Boolean(seller.deleted_at);
+            const active = Number(seller.active) === 1;
+        
+            const sellerStatus = deleted
+                ? "deleted"
+                : active
+                    ? "active"
+                    : "blocked";
+        
+            return `
                 <tr>
                     <td>${seller.id}</td>
                     <td>${escapeHTML(seller.name)}</td>
@@ -262,6 +271,7 @@ async function loadSellers() {
                     <td>${escapeHTML(seller.slug)}</td>
                     <td>${seller.total_products ?? 0}</td>
                     <td>${seller.total_orders ?? 0}</td>
+                    <td>${statusHTML(sellerStatus)}</td>
                     <td>
                         <div class="table-actions">
                             <button class="btn secondary"
@@ -272,8 +282,9 @@ async function loadSellers() {
                         </div>
                     </td>
                 </tr>
-            `).join("")
-            : `<tr><td colspan="7" class="empty">Nenhum vendedor encontrado.</td></tr>`;
+            `;
+        }).join("");
+             `<tr><td colspan="7" class="empty">Nenhum vendedor encontrado.</td></tr>`;
 
         fillSellerSelects();
 
