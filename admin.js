@@ -464,13 +464,14 @@ async function loadOrders() {
                                     Cancelar
                                 </button>
                             ` : ""}
-                            ${Number(order.admin_hidden) !== 1 ? `
-                                <button class="btn warning"
-                                    data-action="hide-order"
-                                    data-id="${order.id}">
-                                    Ocultar
-                                </button>
-                            ` : ""}
+                            ${order.payment_status === "paid" &&
+Number(order.admin_hidden) !== 1 ? `
+    <button class="btn warning"
+        data-action="hide-order"
+        data-id="${order.id}">
+        Cancelar e reembolsar
+    </button>
+` : ""}
                         </div>
                     </td>
                 </tr>
