@@ -130,28 +130,41 @@
                 </div>
             </section>
 
-            <section id="section-sellers" class="page-section hidden">
-                <div class="section-heading">
-                    <div>
-                        <h2>Vendedores</h2>
-                        <p class="muted">Consulte vendedores e seus catálogos.</p>
-                    </div>
-                    <button class="btn secondary" id="load-sellers">Carregar vendedores</button>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th><th>Vendedor</th><th>E-mail</th>
-                                <th>Loja</th><th>Produtos</th><th>Pedidos</th><th>Ação</th>
-                            </tr>
-                        </thead>
-                        <tbody id="sellers-table">
-                            <tr><td colspan="7" class="empty">Carregue os vendedores.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+            
+<section id="section-sellers" class="page-section hidden">
+    <div class="section-heading">
+        <div>
+            <h2>Vendedores</h2>
+            <p class="muted">Consulte, bloqueie, desbloqueie e exclua vendedores.</p>
+        </div>
+        <button class="btn secondary" id="load-sellers">Carregar vendedores</button>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vendedor</th>
+                    <th>E-mail</th>
+                    <th>Loja</th>
+                    <th>Produtos</th>
+                    <th>Pedidos</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="sellers-table">
+                <tr>
+                    <td colspan="8" class="empty">
+                        Carregue os vendedores.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
 
             <section id="section-products" class="page-section hidden">
                 <div class="section-heading">
