@@ -249,20 +249,49 @@ async function loadDashboard() {
    VENDEDORES
    ============================================================ */
 
-async function loadSellers() {
+
+   async function loadSellers() {
     try {
         const data = await apiRequest("/sellers");
 
-        sellersCache.map(seller => {
+        // Guardar vendedores recebidos da API
+        sellersCache = Array.isArray(data.sellers)
+            ? data.sellers
+            : [];
+
+        // Localizar tabela
+        const tbody = document.getElementById("sellers-table");
+
+        if (!tbody) {
+            throw new Error("Tabela de vendedores não encontrada no HTML.");
+        }
+
+        // Exibir mensagem quando não houver vendedores
+        if (sellersCache.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty">
+                        Nenhum vendedor encontrado.
+                    </td>
+                </tr>
+            `;
+
+            fillSellerSelects();
+            return sellersCache;
+        }
+
+        // Construir e inserir linhas
+        tbody.innerHTML = sellersCache.map(seller => {
+
             const deleted = Boolean(seller.deleted_at);
             const active = Number(seller.active) === 1;
-        
+
             const sellerStatus = deleted
                 ? "deleted"
                 : active
                     ? "active"
                     : "blocked";
-        
+
             return `
                 <tr>
                     <td>${seller.id}</td>
@@ -274,7 +303,8 @@ async function loadSellers() {
                     <td>${statusHTML(sellerStatus)}</td>
                     <td>
                         <div class="table-actions">
-                            <button class="btn secondary"
+                            <button
+                                class="btn secondary"
                                 data-action="seller-products"
                                 data-id="${seller.id}">
                                 Catálogo
@@ -284,7 +314,6 @@ async function loadSellers() {
                 </tr>
             `;
         }).join("");
-             `<tr><td colspan="7" class="empty">Nenhum vendedor encontrado.</td></tr>`;
 
         fillSellerSelects();
 
@@ -295,6 +324,7 @@ async function loadSellers() {
         return [];
     }
 }
+
 
 function fillSellerSelects() {
     const options = sellersCache.map(seller => `
