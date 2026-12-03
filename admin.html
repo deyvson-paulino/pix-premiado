@@ -47,6 +47,16 @@
                 <button class="nav-link" data-section="cycles">Ciclos e relatórios</button>
                 <button class="nav-link" data-section="commission">Comissões</button>
                 <button class="nav-link" data-section="audit">Auditoria</button>
+                <button class="nav-link hidden" id="nav-admins" data-section="admins">
+                    Administradores
+                </button>
+            
+                <button
+                    class="nav-link hidden"
+                    id="nav-admins"
+                    data-section="admins">
+                    Administradores
+                </button>
             </nav>
 
             <div class="sidebar-bottom">
@@ -195,6 +205,105 @@
                 </div>
             </section>
 
+            <section id="section-admins" class="page-section hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Administradores</h2>
+                        <p class="muted">
+                            Cadastre administradores e gerencie seus acessos e permissões.
+                        </p>
+                    </div>
+            
+                    <button id="load-admins" class="btn secondary">
+                        Atualizar administradores
+                    </button>
+                </div>
+            
+                <div class="panel">
+                    <h3>Cadastrar administrador</h3>
+            
+                    <form id="admin-create-form" class="form-grid">
+            
+                        <div>
+                            <label for="new-admin-name">Nome</label>
+                            <input
+                                id="new-admin-name"
+                                type="text"
+                                minlength="2"
+                                maxlength="100"
+                                required
+                                placeholder="Nome do administrador">
+                        </div>
+            
+                        <div>
+                            <label for="new-admin-email">E-mail</label>
+                            <input
+                                id="new-admin-email"
+                                type="email"
+                                maxlength="254"
+                                required
+                                placeholder="administrador@email.com">
+                        </div>
+            
+                        <div>
+                            <label for="new-admin-password">Senha inicial</label>
+                            <input
+                                id="new-admin-password"
+                                type="password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                                autocomplete="new-password"
+                                placeholder="Mínimo de 8 caracteres">
+                        </div>
+            
+                        <div class="form-actions">
+                            <button type="submit" class="btn primary">
+                                Cadastrar administrador
+                            </button>
+                        </div>
+            
+                    </form>
+            
+                    <p id="admin-form-message" class="message" role="alert"></p>
+                </div>
+            
+                <div class="section-heading">
+                    <div>
+                        <h3>Administradores cadastrados</h3>
+                        <p class="muted">
+                            Gerencie o status e o nível de acesso de cada conta.
+                        </p>
+                    </div>
+                </div>
+            
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Perfil</th>
+                                <th>Status</th>
+                                <th>Cadastro</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+            
+                        <tbody id="admins-table">
+                            <tr>
+                                <td colspan="7" class="empty">
+                                    Carregue os administradores.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            
+            </section>
+
             <section id="section-orders" class="page-section hidden">
                 <div class="section-heading">
                     <div>
@@ -302,6 +411,97 @@
                     </table>
                 </div>
             </section>
+
+            <section id="section-admins" class="page-section hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Administradores</h2>
+                        <p class="muted">
+                            Cadastre administradores e gerencie permissões e acessos.
+                        </p>
+                    </div>
+                    <button id="load-admins" class="btn secondary">
+                        Atualizar administradores
+                    </button>
+                </div>
+            
+                <form id="admin-create-form" class="panel form-grid">
+            
+                    <h3 class="full-width">Cadastrar administrador</h3>
+            
+                    <div>
+                        <label for="new-admin-name">Nome</label>
+                        <input
+                            id="new-admin-name"
+                            type="text"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+            
+                    <div>
+                        <label for="new-admin-email">E-mail</label>
+                        <input
+                            id="new-admin-email"
+                            type="email"
+                            maxlength="254"
+                            required
+                        >
+                    </div>
+            
+                    <div>
+                        <label for="new-admin-password">Senha</label>
+                        <input
+                            id="new-admin-password"
+                            type="password"
+                            minlength="8"
+                            maxlength="128"
+                            required
+                        >
+                    </div>
+            
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">
+                            Cadastrar administrador
+                        </button>
+                    </div>
+            
+                    <p id="admin-create-message" class="message full-width"></p>
+            
+                </form>
+            
+                <div class="panel">
+                    <h3>Administradores cadastrados</h3>
+            
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>E-mail</th>
+                                    <th>Permissão</th>
+                                    <th>Status</th>
+                                    <th>Cadastro</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+            
+                            <tbody id="admins-table">
+                                <tr>
+                                    <td colspan="7" class="empty">
+                                        Carregue os administradores.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            
+            </section>
+            
         </main>
     </div>
 
