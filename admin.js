@@ -303,12 +303,28 @@ async function loadDashboard() {
                     <td>${statusHTML(sellerStatus)}</td>
                     <td>
                         <div class="table-actions">
-                            <button
-                                class="btn secondary"
-                                data-action="seller-products"
-                                data-id="${seller.id}">
-                                Catálogo
-                            </button>
+                        <button
+                        class="btn secondary"
+                        data-action="seller-products"
+                        data-id="${seller.id}">
+                        Catálogo
+                    </button>
+                    
+                    ${!deleted ? `
+                        <button
+                            class="btn secondary"
+                            data-action="seller-block"
+                            data-id="${seller.id}">
+                            ${active ? "Bloquear" : "Desbloquear"}
+                        </button>
+                    
+                        <button
+                            class="btn danger"
+                            data-action="seller-delete"
+                            data-id="${seller.id}">
+                            Excluir
+                        </button>
+                    ` : ""}
                         </div>
                     </td>
                 </tr>
