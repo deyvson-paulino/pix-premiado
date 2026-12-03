@@ -171,7 +171,8 @@ function showSection(section) {
         orders: "Pedidos",
         cycles: "Ciclos e relatórios",
         commission: "Comissões",
-        audit: "Auditoria"
+        audit: "Auditoria",
+        admins: "Administradores"
     };
 
     $("page-title").textContent = titles[section] || "Administração";
@@ -181,7 +182,7 @@ function showSection(section) {
     if (section === "orders") loadOrders();
     if (section === "cycles") loadCycles();
     if (section === "commission") loadCommission();
-    if (section === "admins") loadAdmins();
+    if (section === "admins") loadAdmins()
     if (section === "audit") loadAudit();
     if (section === "admins") loadAdmins();
 
@@ -1313,6 +1314,205 @@ function showAuditDetails(recordId) {
     );
 }
 
+
+/* ============================================================
+   GERENCIAMENTO DE ADMINISTRADORES
+   ============================================================ */
+
+   function adminIsActive(admin) {
+    const value = admin.active ?? admin.is_active ?? admin.status;
+
+    return (
+        value === true ||
+        value === 1 ||
+        value === "1" ||
+        value === "active" ||
+        value === "ativo"
+    );
+}
+
+async function loadAdmins() {
+    const tbody = $("admins-table");
+
+    if (!tbody) return;
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="7">Carregando administradores...</td>
+        </tr>
+    `;
+
+    try {
+        const data = await apiRequest("/admins");
+
+        adminsCache = Array.isArray(data.admins)
+            ? data.admins
+            : [];
+
+        if (!adminsCache.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty">
+                        Nenhum administrador encontrado.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = adminsCache.map(admin => {
+            const active = adminIsActive(admin);
+            const role = admin.role || "admin";
+
+            return `
+                <tr>
+                    <td>${escapeHTML(admin.id)}</td>
+                    <td>${escapeHTML(admin.name)}</td>
+                    <td>${escapeHTML(admin.email)}</td>
+
+                    <td>
+                        ${role === "superadmin"
+                            ? "Superadministrador"
+                            : "Administrador"}
+                    </td>
+
+                    <td>${active ? "Ativo" : "Inativo"}</td>
+
+                    <td>${dateText(admin.created_at)}</td>
+
+                    <td>
+                        <div class="table-actions">
+
+                            <button
+                                class="btn secondary"
+                                data-action="admin-toggle-role"
+                                data-id="${Number(admin.id)}">
+                                ${role === "superadmin"
+                                    ? "Tornar admin"
+                                    : "Promover"}
+                            </button>
+
+                            <button
+                                class="btn secondary"
+                                data-action="admin-toggle-status"
+                                data-id="${Number(admin.id)}">
+                                ${active ? "Desativar" : "Ativar"}
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+async function createAdmin(event) {
+    event.preventDefault();
+
+    const name = $("new-admin-name").value.trim();
+    const email = $("new-admin-email").value.trim();
+    const password = $("new-admin-password").value;
+
+    const message = $("admin-create-message");
+
+    try {
+        await apiRequest("/admins", {
+            method: "POST",
+            body: JSON.stringify({
+                name,
+                email,
+                password
+            })
+        });
+
+        $("admin-create-form").reset();
+
+        message.textContent =
+            "Administrador cadastrado com sucesso.";
+
+        message.className = "message full-width success";
+
+        await loadAdmins();
+
+    } catch (error) {
+        message.textContent = error.message;
+
+        message.className = "message full-width error";
+    }
+}
+
+async function toggleAdminStatus(id) {
+    const admin = adminsCache.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!admin) return;
+
+    const newStatus = !adminIsActive(admin);
+
+    const action = newStatus ? "ativar" : "desativar";
+
+    if (!confirm(`Deseja realmente ${action} este administrador?`)) {
+        return;
+    }
+
+    try {
+        await apiRequest(`/admins/${id}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({
+                active: newStatus
+            })
+        });
+
+        showMessage("Status atualizado com sucesso.");
+
+        await loadAdmins();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+async function toggleAdminRole(id) {
+    const admin = adminsCache.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!admin) return;
+
+    const newRole = admin.role === "superadmin"
+        ? "admin"
+        : "superadmin";
+
+    const action = newRole === "superadmin"
+        ? "promover para superadministrador"
+        : "rebaixar para administrador comum";
+
+    if (!confirm(`Deseja realmente ${action}?`)) {
+        return;
+    }
+
+    try {
+        await apiRequest(`/admins/${id}/role`, {
+            method: "PATCH",
+            body: JSON.stringify({
+                role: newRole
+            })
+        });
+
+        showMessage("Permissão atualizada com sucesso.");
+
+        await loadAdmins();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
 /* ============================================================
    EVENTOS
    ============================================================ */
@@ -1354,6 +1554,13 @@ $("load-products").addEventListener("click", loadProducts);
 $("load-orders").addEventListener("click", loadOrders);
 $("load-cycles").addEventListener("click", loadCycles);
 $("load-audit").addEventListener("click", loadAudit);
+
+$("load-admins")?.addEventListener("click", loadAdmins);
+
+$("admin-create-form")?.addEventListener(
+    "submit",
+    createAdmin
+);
 
 $("commission-form").addEventListener("submit", saveCommission);
 $("product-form").addEventListener("submit", saveProduct);
@@ -1433,6 +1640,16 @@ document.addEventListener("click", event => {
     if (action === "audit-details") {
         showAuditDetails(id);
     }
+    if (action === "admin-toggle-status") {
+        toggleAdminStatus(id);
+        return;
+    }
+    
+    if (action === "admin-toggle-role") {
+        toggleAdminRole(id);
+        return;
+    }
+    
 });
 
 /* ============================================================
