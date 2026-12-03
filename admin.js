@@ -326,6 +326,105 @@ async function loadDashboard() {
 }
 
 
+// ============================================================
+// BLOQUEAR E DESBLOQUEAR VENDEDOR
+// ============================================================
+
+async function toggleSellerBlock(id) {
+
+    const seller = sellersCache.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!seller) {
+        showMessage("Vendedor não encontrado.", "error");
+        return;
+    }
+
+    if (seller.deleted_at) {
+        showMessage("Este vendedor já foi excluído.", "error");
+        return;
+    }
+
+    const blocked = Number(seller.active) === 1;
+
+    const action = blocked ? "bloquear" : "desbloquear";
+
+    if (!confirm(`Deseja realmente ${action} este vendedor?`)) {
+        return;
+    }
+
+    try {
+
+        await apiRequest(`/sellers/${id}/block`, {
+            method: "PATCH",
+            body: JSON.stringify({
+                blocked
+            })
+        });
+
+        showMessage(
+            blocked
+                ? "Vendedor bloqueado com sucesso."
+                : "Vendedor desbloqueado com sucesso.",
+            "success"
+        );
+
+        await loadSellers();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+
+// ============================================================
+// EXCLUSÃO LÓGICA DE VENDEDOR
+// ============================================================
+
+async function deleteSeller(id) {
+
+    const seller = sellersCache.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!seller) {
+        showMessage("Vendedor não encontrado.", "error");
+        return;
+    }
+
+    if (seller.deleted_at) {
+        showMessage("Este vendedor já foi excluído.", "error");
+        return;
+    }
+
+    const confirmed = confirm(
+        `ATENÇÃO!\n\nDeseja realmente excluir o vendedor "${seller.name}"?\n\nOs produtos, pedidos e histórico financeiro serão preservados.`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        await apiRequest(`/sellers/${id}`, {
+            method: "DELETE"
+        });
+
+        showMessage(
+            "Vendedor excluído com sucesso.",
+            "success"
+        );
+
+        await loadSellers();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+
 function fillSellerSelects() {
     const options = sellersCache.map(seller => `
         <option value="${seller.id}">
