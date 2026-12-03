@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="https://deyvson-paulino.github.io/pix-premiado/admin.css">
 </head>
 <body>
+
+    <!-- LOGIN -->
     <div id="login-screen" class="login-screen">
         <form id="login-form" class="login-card">
             <div class="brand-mark">PIX</div>
@@ -17,20 +19,33 @@
             <p class="muted">Entre com sua conta de administrador.</p>
 
             <label for="login-email">E-mail</label>
-            <input id="login-email" type="email" autocomplete="username"
-                   placeholder="administrador@email.com" required>
+            <input
+                id="login-email"
+                type="email"
+                autocomplete="username"
+                placeholder="administrador@email.com"
+                required
+            >
 
             <label for="login-password">Senha</label>
-            <input id="login-password" type="password"
-                   autocomplete="current-password" required>
+            <input
+                id="login-password"
+                type="password"
+                autocomplete="current-password"
+                required
+            >
 
             <button class="btn primary full" type="submit">Entrar</button>
             <p id="login-message" class="message" role="alert"></p>
         </form>
     </div>
 
+    <!-- APLICAÇÃO ADMINISTRATIVA -->
     <div id="admin-app" class="app hidden">
+
+        <!-- MENU LATERAL -->
         <aside class="sidebar">
+
             <div class="sidebar-brand">
                 <div class="brand-mark">PIX</div>
                 <div>
@@ -40,398 +55,632 @@
             </div>
 
             <nav class="navigation">
-                <button class="nav-link active" data-section="dashboard">Visão geral</button>
-                <button class="nav-link" data-section="sellers">Vendedores</button>
-                <button class="nav-link" data-section="products">Produtos</button>
-                <button class="nav-link" data-section="orders">Pedidos</button>
-                <button class="nav-link" data-section="cycles">Ciclos e relatórios</button>
-                <button class="nav-link" data-section="commission">Comissões</button>
-                <button class="nav-link" data-section="audit">Auditoria</button>
-                <button class="nav-link hidden" id="nav-admins" data-section="admins">
-                    Administradores
+
+                <button class="nav-link active" data-section="dashboard">
+                    Visão geral
                 </button>
-            
+
+                <button class="nav-link" data-section="sellers">
+                    Vendedores
+                </button>
+
+                <button class="nav-link" data-section="products">
+                    Produtos
+                </button>
+
+                <button class="nav-link" data-section="orders">
+                    Pedidos
+                </button>
+
+                <button class="nav-link" data-section="cycles">
+                    Ciclos e relatórios
+                </button>
+
+                <button class="nav-link" data-section="commission">
+                    Comissões
+                </button>
+
+                <!-- EXCLUSIVO DO SUPERADMINISTRADOR -->
+                <button
+                    class="nav-link hidden"
+                    id="nav-promotions"
+                    data-section="promotions">
+                    Promoções
+                </button>
+
+                <button class="nav-link" data-section="audit">
+                    Auditoria
+                </button>
+
+                <!-- EXCLUSIVO DO SUPERADMINISTRADOR -->
                 <button
                     class="nav-link hidden"
                     id="nav-admins"
                     data-section="admins">
                     Administradores
                 </button>
+
             </nav>
 
             <div class="sidebar-bottom">
+
                 <div class="admin-profile">
                     <span class="profile-dot"></span>
+
                     <div>
                         <strong id="admin-name">Administrador</strong>
                         <small>Conta administrativa</small>
                     </div>
                 </div>
-                <button id="logout-button" class="btn logout full">Sair do painel</button>
+
+                <button id="logout-button" class="btn logout full">
+                    Sair do painel
+                </button>
+
             </div>
         </aside>
 
+        <!-- CONTEÚDO PRINCIPAL -->
         <main class="main-content">
+
             <header class="topbar">
                 <div>
                     <p class="eyebrow">PIX PLATAFORMA</p>
                     <h1 id="page-title">Visão geral</h1>
                 </div>
-                <button id="refresh-button" class="btn secondary">Atualizar dados</button>
+
+                <button id="refresh-button" class="btn secondary">
+                    Atualizar dados
+                </button>
             </header>
 
             <div id="global-message" class="global-message" role="status"></div>
 
+            <!-- =========================================
+                 VISÃO GERAL
+            ========================================== -->
             <section id="section-dashboard" class="page-section">
+
                 <div class="section-heading">
                     <div>
                         <h2>Resumo da plataforma</h2>
-                        <p class="muted">Indicadores dos registros e ciclos existentes.</p>
+                        <p class="muted">
+                            Indicadores dos registros e ciclos existentes.
+                        </p>
                     </div>
                 </div>
 
                 <div class="stats-grid">
+
                     <article class="stat-card">
                         <span>Vendedores</span>
                         <strong id="stat-sellers">—</strong>
                     </article>
+
                     <article class="stat-card">
                         <span>Produtos cadastrados</span>
                         <strong id="stat-products">—</strong>
                     </article>
+
                     <article class="stat-card">
                         <span>Pedidos</span>
                         <strong id="stat-orders">—</strong>
                     </article>
+
                     <article class="stat-card">
                         <span>Pedidos pagos</span>
                         <strong id="stat-paid">—</strong>
                     </article>
+
                     <article class="stat-card">
                         <span>Faturamento bruto</span>
                         <strong id="stat-gross">—</strong>
                     </article>
+
                     <article class="stat-card">
                         <span>Pagamentos pendentes</span>
                         <strong id="stat-pending">—</strong>
                     </article>
+
                     <article class="stat-card">
                         <span>Comissões</span>
                         <strong id="stat-commission">—</strong>
                     </article>
+
                     <article class="stat-card">
                         <span>Líquido</span>
                         <strong id="stat-net">—</strong>
                     </article>
+
                 </div>
 
                 <div class="two-column">
+
                     <article class="panel">
                         <h3>Pedidos</h3>
-                        <div class="info-row"><span>Pagos</span><strong id="dash-paid">—</strong></div>
-                        <div class="info-row"><span>Pendentes</span><strong id="dash-pending">—</strong></div>
-                        <div class="info-row"><span>Cancelados</span><strong id="dash-cancelled">—</strong></div>
+
+                        <div class="info-row">
+                            <span>Pagos</span>
+                            <strong id="dash-paid">—</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Pendentes</span>
+                            <strong id="dash-pending">—</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Cancelados</span>
+                            <strong id="dash-cancelled">—</strong>
+                        </div>
                     </article>
+
                     <article class="panel">
                         <h3>Ciclos</h3>
-                        <div class="info-row"><span>Ativos</span><strong id="dash-active-cycles">—</strong></div>
-                        <div class="info-row"><span>Encerrados</span><strong id="dash-closed-cycles">—</strong></div>
+
+                        <div class="info-row">
+                            <span>Ativos</span>
+                            <strong id="dash-active-cycles">—</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Encerrados</span>
+                            <strong id="dash-closed-cycles">—</strong>
+                        </div>
                     </article>
+
                 </div>
             </section>
 
-            
-<section id="section-sellers" class="page-section hidden">
-    <div class="section-heading">
-        <div>
-            <h2>Vendedores</h2>
-            <p class="muted">Consulte, bloqueie, desbloqueie e exclua vendedores.</p>
-        </div>
-        <button class="btn secondary" id="load-sellers">Carregar vendedores</button>
-    </div>
-
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Vendedor</th>
-                    <th>E-mail</th>
-                    <th>Loja</th>
-                    <th>Produtos</th>
-                    <th>Pedidos</th>
-                    <th>Status</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-
-            <tbody id="sellers-table">
-                <tr>
-                    <td colspan="8" class="empty">
-                        Carregue os vendedores.
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-            <section id="section-products" class="page-section hidden">
-                <div class="section-heading">
-                    <div>
-                        <h2>Produtos</h2>
-                        <p class="muted">Selecione um vendedor para consultar e editar o catálogo.</p>
-                    </div>
-                </div>
-                <div class="toolbar">
-                    <select id="products-seller">
-                        <option value="">Selecione um vendedor</option>
-                    </select>
-                    <button id="load-products" class="btn primary">Consultar catálogo</button>
-                </div>
-                <div id="products-seller-info" class="muted"></div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Número</th><th>Produto</th><th>Preço</th>
-                                <th>Status</th><th>Ativo</th><th>Ação</th>
-                            </tr>
-                        </thead>
-                        <tbody id="products-table">
-                            <tr><td colspan="6" class="empty">Selecione um vendedor.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section id="section-admins" class="page-section hidden">
+            <!-- =========================================
+                 VENDEDORES
+            ========================================== -->
+            <section id="section-sellers" class="page-section hidden">
 
                 <div class="section-heading">
                     <div>
-                        <h2>Administradores</h2>
+                        <h2>Vendedores</h2>
                         <p class="muted">
-                            Cadastre administradores e gerencie seus acessos e permissões.
+                            Consulte, bloqueie, desbloqueie e exclua vendedores.
                         </p>
                     </div>
-            
-                    <button id="load-admins" class="btn secondary">
-                        Atualizar administradores
+
+                    <button class="btn secondary" id="load-sellers">
+                        Carregar vendedores
                     </button>
                 </div>
-            
-                <div class="panel">
-                    <h3>Cadastrar administrador</h3>
-            
-                    <form id="admin-create-form" class="form-grid">
-            
-                        <div>
-                            <label for="new-admin-name">Nome</label>
-                            <input
-                                id="new-admin-name"
-                                type="text"
-                                minlength="2"
-                                maxlength="100"
-                                required
-                                placeholder="Nome do administrador">
-                        </div>
-            
-                        <div>
-                            <label for="new-admin-email">E-mail</label>
-                            <input
-                                id="new-admin-email"
-                                type="email"
-                                maxlength="254"
-                                required
-                                placeholder="administrador@email.com">
-                        </div>
-            
-                        <div>
-                            <label for="new-admin-password">Senha inicial</label>
-                            <input
-                                id="new-admin-password"
-                                type="password"
-                                minlength="8"
-                                maxlength="128"
-                                required
-                                autocomplete="new-password"
-                                placeholder="Mínimo de 8 caracteres">
-                        </div>
-            
-                        <div class="form-actions">
-                            <button type="submit" class="btn primary">
-                                Cadastrar administrador
-                            </button>
-                        </div>
-            
-                    </form>
-            
-                    <p id="admin-form-message" class="message" role="alert"></p>
-                </div>
-            
-                <div class="section-heading">
-                    <div>
-                        <h3>Administradores cadastrados</h3>
-                        <p class="muted">
-                            Gerencie o status e o nível de acesso de cada conta.
-                        </p>
-                    </div>
-                </div>
-            
+
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>Nome</th>
+                                <th>Vendedor</th>
                                 <th>E-mail</th>
-                                <th>Perfil</th>
+                                <th>Loja</th>
+                                <th>Produtos</th>
+                                <th>Pedidos</th>
                                 <th>Status</th>
-                                <th>Cadastro</th>
                                 <th>Ações</th>
                             </tr>
                         </thead>
-            
-                        <tbody id="admins-table">
+
+                        <tbody id="sellers-table">
                             <tr>
-                                <td colspan="7" class="empty">
-                                    Carregue os administradores.
+                                <td colspan="8" class="empty">
+                                    Carregue os vendedores.
                                 </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-            
+
             </section>
 
+            <!-- =========================================
+                 PRODUTOS
+            ========================================== -->
+            <section id="section-products" class="page-section hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Produtos</h2>
+                        <p class="muted">
+                            Selecione um vendedor para consultar e editar o catálogo.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <select id="products-seller">
+                        <option value="">Selecione um vendedor</option>
+                    </select>
+
+                    <button id="load-products" class="btn primary">
+                        Consultar catálogo
+                    </button>
+                </div>
+
+                <div id="products-seller-info" class="muted"></div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número</th>
+                                <th>Produto</th>
+                                <th>Preço</th>
+                                <th>Status</th>
+                                <th>Ativo</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="products-table">
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    Selecione um vendedor.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 PEDIDOS
+            ========================================== -->
             <section id="section-orders" class="page-section hidden">
+
                 <div class="section-heading">
                     <div>
                         <h2>Pedidos</h2>
-                        <p class="muted">Consulte pedidos de todos os vendedores.</p>
+                        <p class="muted">
+                            Consulte pedidos de todos os vendedores.
+                        </p>
                     </div>
                 </div>
+
                 <div class="toolbar">
+
                     <select id="orders-status">
                         <option value="">Todos os status</option>
                         <option value="pending">Pendentes</option>
                         <option value="paid">Pagos</option>
                         <option value="cancelled">Cancelados</option>
                     </select>
+
                     <select id="orders-seller">
                         <option value="">Todos os vendedores</option>
                     </select>
-                    <button id="load-orders" class="btn primary">Buscar pedidos</button>
+
+                    <button id="load-orders" class="btn primary">
+                        Buscar pedidos
+                    </button>
+
                 </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Pedido</th><th>Vendedor</th><th>Cliente</th>
-                                <th>Data</th><th>Valor</th><th>Status</th><th>Ações</th>
+                                <th>Pedido</th>
+                                <th>Vendedor</th>
+                                <th>Cliente</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
+
                         <tbody id="orders-table">
-                            <tr><td colspan="7" class="empty">Carregue os pedidos.</td></tr>
+                            <tr>
+                                <td colspan="7" class="empty">
+                                    Carregue os pedidos.
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
+
             </section>
 
+            <!-- =========================================
+                 CICLOS
+            ========================================== -->
             <section id="section-cycles" class="page-section hidden">
+
                 <div class="section-heading">
                     <div>
                         <h2>Ciclos de vendas</h2>
-                        <p class="muted">Consulte resultados, encerre ciclos, imprima relatórios e gerencie a exclusão.</p>
+                        <p class="muted">
+                            Consulte resultados, encerre ciclos, imprima relatórios
+                            e gerencie a exclusão.
+                        </p>
                     </div>
-                    <button id="load-cycles" class="btn primary">Carregar ciclos</button>
+
+                    <button id="load-cycles" class="btn primary">
+                        Carregar ciclos
+                    </button>
                 </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Ciclo</th><th>Vendedor</th><th>Status</th>
-                                <th>Vendidos</th><th>Faturamento</th><th>Comissão</th><th>Ações</th>
+                                <th>Ciclo</th>
+                                <th>Vendedor</th>
+                                <th>Status</th>
+                                <th>Vendidos</th>
+                                <th>Faturamento</th>
+                                <th>Comissão</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
+
                         <tbody id="cycles-table">
-                            <tr><td colspan="7" class="empty">Carregue os ciclos.</td></tr>
+                            <tr>
+                                <td colspan="7" class="empty">
+                                    Carregue os ciclos.
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
+
                 <div id="cycle-details" class="panel hidden"></div>
+
             </section>
 
+            <!-- =========================================
+                 COMISSÕES
+            ========================================== -->
             <section id="section-commission" class="page-section hidden">
+
                 <div class="section-heading">
                     <div>
                         <h2>Configuração de comissão</h2>
-                        <p class="muted">As alterações devem seguir a regra de aplicação aos próximos ciclos.</p>
+                        <p class="muted">
+                            As alterações devem seguir a regra de aplicação aos próximos ciclos.
+                        </p>
                     </div>
                 </div>
+
                 <form id="commission-form" class="panel form-grid">
+
                     <div>
-                        <label for="commission-threshold">Limite de faturamento (R$)</label>
-                        <input id="commission-threshold" type="number" min="0" step="0.01" required>
+                        <label for="commission-threshold">
+                            Limite de faturamento (R$)
+                        </label>
+
+                        <input
+                            id="commission-threshold"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
                     </div>
+
                     <div>
-                        <label for="commission-below">Comissão até o limite (%)</label>
-                        <input id="commission-below" type="number" min="0" max="100" step="0.01" required>
+                        <label for="commission-below">
+                            Comissão até o limite (%)
+                        </label>
+
+                        <input
+                            id="commission-below"
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            required
+                        >
                     </div>
+
                     <div>
-                        <label for="commission-above">Comissão acima do limite (%)</label>
-                        <input id="commission-above" type="number" min="0" max="100" step="0.01" required>
+                        <label for="commission-above">
+                            Comissão acima do limite (%)
+                        </label>
+
+                        <input
+                            id="commission-above"
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            required
+                        >
                     </div>
+
                     <div class="form-actions">
-                        <button class="btn primary" type="submit">Salvar comissão</button>
+                        <button class="btn primary" type="submit">
+                            Salvar comissão
+                        </button>
                     </div>
-                    <p class="muted full-width">Os percentuais são enviados em pontos-base ao backend. Exemplo: 5% = 500 pontos-base.</p>
+
+                    <p class="muted full-width">
+                        Os percentuais são enviados em pontos-base ao backend.
+                        Exemplo: 5% = 500 pontos-base.
+                    </p>
+
                 </form>
+
             </section>
 
+            <!-- =========================================
+                 PROMOÇÕES — SUPERADMINISTRADOR
+            ========================================== -->
+            <section id="section-promotions" class="page-section hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Configuração de promoções</h2>
+
+                        <p class="muted">
+                            Configure o crédito promocional aplicado individualmente
+                            aos produtos sorteados em cada ciclo.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="panel">
+
+                    <h3>Crédito promocional</h3>
+
+                    <p class="muted">
+                        O sistema selecionará três produtos por vendedor em cada ciclo:
+                        um produto entre 001 e 049 e dois produtos entre 050 e 100.
+                    </p>
+
+                    <form id="promotion-form" class="form-grid">
+
+                        <div>
+                            <label for="promo-credit-per-product">
+                                Crédito promocional por produto (R$)
+                            </label>
+
+                            <input
+                                id="promo-credit-per-product"
+                                type="number"
+                                min="0"
+                                max="100000"
+                                step="0.01"
+                                value="50.00"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn primary" type="submit">
+                                Salvar configuração
+                            </button>
+                        </div>
+
+                        <p class="muted full-width">
+                            Valor inicial: R$ 50,00 por produto.
+                            A configuração será aplicada aos próximos ciclos,
+                            sem alterar ciclos já iniciados.
+                        </p>
+
+                        <p
+                            id="promotion-form-message"
+                            class="message full-width"
+                            role="status">
+                        </p>
+
+                    </form>
+
+                </div>
+
+                <div class="panel">
+                    <h3>Regras da promoção</h3>
+
+                    <div class="info-row">
+                        <span>Produtos sorteados por vendedor</span>
+                        <strong>3</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Faixa do primeiro produto</span>
+                        <strong>001 a 049</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Faixa dos outros dois produtos</span>
+                        <strong>050 a 100</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Compra individual</span>
+                        <strong>Permitida</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Compra dos três produtos juntos</span>
+                        <strong>Permitida</strong>
+                    </div>
+
+                    <p class="muted">
+                        O crédito promocional é financiado pela plataforma.
+                        Ele não reduz o faturamento bruto nem a base de cálculo
+                        da comissão do vendedor.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 AUDITORIA
+            ========================================== -->
             <section id="section-audit" class="page-section hidden">
+
                 <div class="section-heading">
                     <div>
                         <h2>Auditoria</h2>
-                        <p class="muted">Registro das operações administrativas.</p>
+                        <p class="muted">
+                            Registro das operações administrativas.
+                        </p>
                     </div>
-                    <button id="load-audit" class="btn primary">Atualizar auditoria</button>
+
+                    <button id="load-audit" class="btn primary">
+                        Atualizar auditoria
+                    </button>
                 </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Data</th><th>Administrador</th><th>Ação</th>
-                                <th>Entidade</th><th>ID</th><th>Vendedor</th><th>Detalhes</th>
+                                <th>Data</th>
+                                <th>Administrador</th>
+                                <th>Ação</th>
+                                <th>Entidade</th>
+                                <th>ID</th>
+                                <th>Vendedor</th>
+                                <th>Detalhes</th>
                             </tr>
                         </thead>
+
                         <tbody id="audit-table">
-                            <tr><td colspan="7" class="empty">Carregue a auditoria.</td></tr>
+                            <tr>
+                                <td colspan="7" class="empty">
+                                    Carregue a auditoria.
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
+
             </section>
 
+            <!-- =========================================
+                 ADMINISTRADORES — SUPERADMINISTRADOR
+            ========================================== -->
             <section id="section-admins" class="page-section hidden">
 
                 <div class="section-heading">
                     <div>
                         <h2>Administradores</h2>
+
                         <p class="muted">
                             Cadastre administradores e gerencie permissões e acessos.
                         </p>
                     </div>
+
                     <button id="load-admins" class="btn secondary">
                         Atualizar administradores
                     </button>
                 </div>
-            
+
                 <form id="admin-create-form" class="panel form-grid">
-            
+
                     <h3 class="full-width">Cadastrar administrador</h3>
-            
+
                     <div>
                         <label for="new-admin-name">Nome</label>
+
                         <input
                             id="new-admin-name"
                             type="text"
@@ -440,9 +689,10 @@
                             required
                         >
                     </div>
-            
+
                     <div>
                         <label for="new-admin-email">E-mail</label>
+
                         <input
                             id="new-admin-email"
                             type="email"
@@ -450,9 +700,10 @@
                             required
                         >
                     </div>
-            
+
                     <div>
                         <label for="new-admin-password">Senha</label>
+
                         <input
                             id="new-admin-password"
                             type="password"
@@ -461,20 +712,25 @@
                             required
                         >
                     </div>
-            
+
                     <div class="form-actions">
                         <button type="submit" class="btn primary">
                             Cadastrar administrador
                         </button>
                     </div>
-            
-                    <p id="admin-create-message" class="message full-width"></p>
-            
+
+                    <p
+                        id="admin-create-message"
+                        class="message full-width"
+                        role="alert">
+                    </p>
+
                 </form>
-            
+
                 <div class="panel">
+
                     <h3>Administradores cadastrados</h3>
-            
+
                     <div class="table-wrap">
                         <table>
                             <thead>
@@ -488,7 +744,7 @@
                                     <th>Ações</th>
                                 </tr>
                             </thead>
-            
+
                             <tbody id="admins-table">
                                 <tr>
                                     <td colspan="7" class="empty">
@@ -498,39 +754,87 @@
                             </tbody>
                         </table>
                     </div>
+
                 </div>
-            
+
             </section>
-            
+
         </main>
     </div>
 
+    <!-- =========================================
+         MODAL DE EDIÇÃO DE PRODUTO
+    ========================================== -->
     <dialog id="product-dialog" class="dialog">
+
         <form id="product-form" method="dialog">
+
             <div class="dialog-heading">
                 <h2>Editar produto</h2>
-                <button type="button" id="close-product-dialog" class="icon-button">×</button>
+
+                <button
+                    type="button"
+                    id="close-product-dialog"
+                    class="icon-button">
+                    ×
+                </button>
             </div>
+
             <input type="hidden" id="edit-product-id">
+
             <label for="edit-product-name">Nome</label>
             <input id="edit-product-name" maxlength="150" required>
+
             <label for="edit-product-description">Descrição</label>
-            <textarea id="edit-product-description" maxlength="2000" rows="3"></textarea>
+            <textarea
+                id="edit-product-description"
+                maxlength="2000"
+                rows="3">
+            </textarea>
+
             <label for="edit-product-image">URL da imagem</label>
             <input id="edit-product-image" maxlength="2000">
+
             <label for="edit-product-price">Preço (R$)</label>
-            <input id="edit-product-price" type="number" min="0" step="0.01" required>
+            <input
+                id="edit-product-price"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+            >
+
             <label class="checkbox-label">
-                <input id="edit-product-active" type="checkbox"> Produto ativo
+                <input id="edit-product-active" type="checkbox">
+                Produto ativo
             </label>
+
             <div class="dialog-actions">
-                <button type="button" id="cancel-product-edit" class="btn secondary">Cancelar</button>
-                <button type="submit" class="btn primary">Salvar alterações</button>
+
+                <button
+                    type="button"
+                    id="cancel-product-edit"
+                    class="btn secondary">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Salvar alterações
+                </button>
+
             </div>
+
             <p id="product-form-message" class="message"></p>
+
         </form>
+
     </dialog>
 
-    <script src="https://deyvson-paulino.github.io/pix-premiado/admin.js" defer></script>
+    <!-- JAVASCRIPT -->
+    <script
+        src="https://deyvson-paulino.github.io/pix-premiado/admin.js"
+        defer>
+    </script>
+
 </body>
 </html>
