@@ -1339,6 +1339,16 @@ document.addEventListener("click", event => {
         loadProducts();
     }
 
+    if (action === "seller-block") {
+        toggleSellerBlock(id);
+        return;
+    }
+
+    if (action === "seller-delete") {
+        deleteSeller(id);
+        return;
+    }
+
     if (action === "edit-product") {
         openProductEditor(id);
     }
