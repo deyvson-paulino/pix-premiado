@@ -16,6 +16,12 @@ let adminToken = sessionStorage.getItem(TOKEN_KEY) || "";
 let sellersCache = [];
 let currentProduct = null;
 let currentCycle = null;
+let currentAdminRole = "";
+let adminsCache = [];
+
+function isSuperadmin() {
+    return currentAdminRole === "superadmin";
+}
 
 function money(cents) {
     return (Number(cents || 0) / 100).toLocaleString("pt-BR", {
@@ -126,6 +132,21 @@ async function apiRequest(path, options = {}) {
 }
 
 function showSection(section) {
+    const restrictedSections = [
+        "admins",
+        "cycles",
+        "commission",
+        "audit"
+    ];
+
+    if (
+        restrictedSections.includes(section) &&
+        !isSuperadmin()
+    ) {
+        showMessage("Você não tem permissão para acessar esta seção.", "error");
+        return;
+    }
+
     document.querySelectorAll(".page-section").forEach(element => {
         element.classList.add("hidden");
     });
@@ -160,7 +181,9 @@ function showSection(section) {
     if (section === "orders") loadOrders();
     if (section === "cycles") loadCycles();
     if (section === "commission") loadCommission();
+    if (section === "admins") loadAdmins();
     if (section === "audit") loadAudit();
+    if (section === "admins") loadAdmins();
 
     if (section === "products") {
         loadSellers().then(fillSellerSelects);
@@ -192,10 +215,28 @@ async function loadMe() {
 
     $("admin-name").textContent =
         data.admin?.name || "Administrador";
+
+    currentAdminRole = data.admin?.role || "admin";
+
+    // Gerenciamento de administradores
+    $("nav-admins")?.classList.toggle(
+        "hidden",
+        !isSuperadmin()
+    );
+
+    // Funções exclusivas do superadministrador
+    ["cycles", "commission", "audit"].forEach(section => {
+        const button = document.querySelector(
+            `.nav-link[data-section="${section}"]`
+        );
+
+        button?.classList.toggle("hidden", !isSuperadmin());
+    });
 }
 
 function logout(showNotice = true) {
     adminToken = "";
+    currentAdminRole = "";
     sessionStorage.removeItem(TOKEN_KEY);
 
     setAuthenticated(false);
