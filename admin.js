@@ -1393,11 +1393,27 @@ async function loadAdmins() {
                             </button>
 
                             <button
+                            class="btn secondary"
+                            data-action="admin-toggle-status"
+                            data-id="${Number(admin.id)}">
+                            ${active ? "Desativar" : "Ativar"}
+                        </button>
+
+                        ${role === "admin" ? `
+                            <button
                                 class="btn secondary"
-                                data-action="admin-toggle-status"
+                                data-action="admin-edit"
                                 data-id="${Number(admin.id)}">
-                                ${active ? "Desativar" : "Ativar"}
+                                Editar
                             </button>
+
+                            <button
+                                class="btn danger"
+                                data-action="admin-delete"
+                                data-id="${Number(admin.id)}">
+                                Excluir
+                            </button>
+                        ` : ""}
 
                         </div>
                     </td>
@@ -1513,6 +1529,106 @@ async function toggleAdminRole(id) {
     }
 }
 
+/* ============================================================
+   EDITAR ADMINISTRADOR COMUM
+   ============================================================ */
+
+   async function editAdmin(id) {
+    const admin = adminsCache.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!admin || admin.role !== "admin") {
+        showMessage("Administrador comum não encontrado.", "error");
+        return;
+    }
+
+    const name = prompt(
+        "Nome do administrador:",
+        admin.name || ""
+    );
+
+    if (name === null) return;
+
+    const email = prompt(
+        "E-mail do administrador:",
+        admin.email || ""
+    );
+
+    if (email === null) return;
+
+    const password = prompt(
+        "Nova senha (mínimo 8 caracteres).\n" +
+        "Deixe em branco para manter a senha atual:"
+    );
+
+    if (password === null) return;
+
+    const payload = {
+        name: name.trim(),
+        email: email.trim()
+    };
+
+    if (password.trim()) {
+        payload.password = password;
+    }
+
+    try {
+        const result = await apiRequest(`/admins/${id}`, {
+            method: "PATCH",
+            body: JSON.stringify(payload)
+        });
+
+        showMessage(
+            result.message || "Administrador atualizado com sucesso."
+        );
+
+        await loadAdmins();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+/* ============================================================
+   EXCLUIR ADMINISTRADOR COMUM
+   ============================================================ */
+
+async function deleteAdmin(id) {
+    const admin = adminsCache.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!admin || admin.role !== "admin") {
+        showMessage("Administrador comum não encontrado.", "error");
+        return;
+    }
+
+    const confirmed = confirm(
+        `ATENÇÃO!\n\n` +
+        `Deseja realmente excluir este administrador?\n\n` +
+        `Nome: ${admin.name}\n` +
+        `E-mail: ${admin.email}\n\n` +
+        `O registro da exclusão será preservado na auditoria.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const result = await apiRequest(`/admins/${id}`, {
+            method: "DELETE"
+        });
+
+        showMessage(
+            result.message || "Administrador excluído com sucesso."
+        );
+
+        await loadAdmins();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
 /* ============================================================
    EVENTOS
    ============================================================ */
@@ -1649,7 +1765,17 @@ document.addEventListener("click", event => {
         toggleAdminRole(id);
         return;
     }
-    
+
+    if (action === "admin-edit") {
+        editAdmin(id);
+        return;
+    }
+
+    if (action === "admin-delete") {
+        deleteAdmin(id);
+        return;
+    }
+
 });
 
 /* ============================================================
