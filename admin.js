@@ -136,7 +136,8 @@ function showSection(section) {
         "admins",
         "cycles",
         "commission",
-        "audit"
+        "audit",
+        "promotions"
     ];
 
     if (
@@ -172,7 +173,8 @@ function showSection(section) {
         cycles: "Ciclos e relatórios",
         commission: "Comissões",
         audit: "Auditoria",
-        admins: "Administradores"
+        admins: "Administradores",
+        promotions: "Promoções"
     };
 
     $("page-title").textContent = titles[section] || "Administração";
@@ -182,9 +184,9 @@ function showSection(section) {
     if (section === "orders") loadOrders();
     if (section === "cycles") loadCycles();
     if (section === "commission") loadCommission();
-    if (section === "admins") loadAdmins()
-    if (section === "audit") loadAudit();
     if (section === "admins") loadAdmins();
+    if (section === "audit") loadAudit();
+    if (section === "promotions") loadPromotions();
 
     if (section === "products") {
         loadSellers().then(fillSellerSelects);
@@ -226,7 +228,7 @@ async function loadMe() {
     );
 
     // Funções exclusivas do superadministrador
-    ["cycles", "commission", "audit"].forEach(section => {
+    ["cycles", "commission", "audit", "promotions"].forEach(section => {
         const button = document.querySelector(
             `.nav-link[data-section="${section}"]`
         );
@@ -1013,17 +1015,17 @@ async function loadCycleDetails(cycleId) {
                     </button>
                 ` : ""}
                 ${cycle.status === "closed" && cycle.report_printed_at ? `
-                    <button class="btn danger" data-action="delete-cycle" data-id="${cycle.id}">
-                        Excluir ciclo e iniciar próximo
-                    </button>
-                ` : ""}
+    <button class="btn primary" data-action="start-next-cycle" data-id="${cycle.id}">
+        Iniciar próximo ciclo
+    </button>
+` : ""}
             </div>
 
             <p class="muted">
-                A exclusão só fica disponível após o encerramento e o registro
-                da impressão do relatório. Imprima e confira o documento antes
-                de registrar a impressão.
-            </p>
+    Após encerrar o ciclo e registrar a impressão do relatório,
+    o superadministrador poderá iniciar um novo ciclo.
+    O histórico financeiro anterior será preservado.
+</p>
         `;
 
         $("cycle-details").scrollIntoView({
@@ -1162,25 +1164,37 @@ async function markCyclePrinted(cycleId) {
     }
 }
 
-async function deleteCycle(cycleId) {
-    const confirmation = prompt(
-        `ATENÇÃO: esta operação exclui os dados do ciclo #${cycleId}.\n\n` +
-        `Digite exatamente: EXCLUIR-CICLO-${cycleId}`
+async function startNextCycle(cycleId) {
+    const confirmation = confirm(
+        `Iniciar um novo ciclo para este vendedor?\n\n` +
+        `O histórico financeiro do ciclo #${cycleId} será preservado. ` +
+        `Os 100 produtos serão liberados para um novo ciclo.`
     );
 
-    if (confirmation === null) return;
+    if (!confirmation) return;
 
     try {
-        const result = await apiRequest(`/cycles/${cycleId}`, {
-            method: "DELETE",
-            body: JSON.stringify({ confirmation })
-        });
+        const result = await apiRequest(
+            `/cycles/${cycleId}/start-next`,
+            {
+                method: "POST",
+                body: JSON.stringify({})
+            }
+        );
 
         $("cycle-details").classList.add("hidden");
 
-        showMessage(result.message || "Ciclo excluído.");
+        showMessage(
+            result.message ||
+            "Novo ciclo iniciado. O histórico anterior foi preservado."
+        );
+
         await loadCycles();
         await loadDashboard();
+
+        if (result.result?.newCycle?.id) {
+            await loadCycleDetails(result.result.newCycle.id);
+        }
 
     } catch (error) {
         showMessage(error.message, "error");
@@ -1247,6 +1261,101 @@ async function saveCommission(event) {
         await loadCommission();
 
     } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+/* ============================================================
+   PROMOÇÕES
+   ============================================================ */
+
+   async function loadPromotions() {
+    try {
+        const data = await apiRequest("/promotions");
+
+        const promotion = data.promotion || data;
+
+        const creditCents = Number(
+            promotion.creditPerProductCents ??
+            promotion.credit_per_product_cents ??
+            promotion.promo_credit_per_product_cents ??
+            5000
+        );
+
+        $("promo-credit-per-product").value =
+            (creditCents / 100).toFixed(2);
+
+        const message = $("promotion-form-message");
+
+        if (message) {
+            message.textContent = "";
+            message.className = "message full-width";
+        }
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+async function savePromotions(event) {
+    event.preventDefault();
+
+    const credit = Number(
+        $("promo-credit-per-product").value
+    );
+
+    const message = $("promotion-form-message");
+
+    if (
+        !Number.isFinite(credit) ||
+        credit <= 0 ||
+        credit > 100000
+    ) {
+        if (message) {
+            message.textContent = "Informe um valor promocional válido.";
+            message.className = "message full-width error";
+        }
+
+        return;
+    }
+
+    const creditCents = Math.round(credit * 100);
+
+    if (!confirm(
+        "Deseja salvar o novo crédito promocional por produto?\n\n" +
+        `Crédito: ${money(creditCents)}\n\n` +
+        "A configuração será aplicada aos próximos ciclos, sem alterar ciclos já iniciados."
+    )) {
+        return;
+    }
+
+    try {
+        const result = await apiRequest("/promotions", {
+            method: "PATCH",
+            body: JSON.stringify({
+                creditPerProductCents: creditCents
+            })
+        });
+
+        if (message) {
+            message.textContent =
+                result.message || "Configuração promocional salva com sucesso.";
+
+            message.className = "message full-width success";
+        }
+
+        await loadPromotions();
+
+        showMessage(
+            result.message || "Configuração promocional atualizada."
+        );
+
+    } catch (error) {
+        if (message) {
+            message.textContent = error.message;
+            message.className = "message full-width error";
+        }
+
         showMessage(error.message, "error");
     }
 }
@@ -1679,6 +1788,7 @@ $("admin-create-form")?.addEventListener(
 );
 
 $("commission-form").addEventListener("submit", saveCommission);
+$("promotion-form")?.addEventListener("submit", savePromotions);
 $("product-form").addEventListener("submit", saveProduct);
 
 $("close-product-dialog").addEventListener("click", () => {
@@ -1749,9 +1859,9 @@ document.addEventListener("click", event => {
         markCyclePrinted(id);
     }
 
-    if (action === "delete-cycle") {
-        deleteCycle(id);
-    }
+    if (action === "start-next-cycle") {
+    startNextCycle(id);
+}
 
     if (action === "audit-details") {
         showAuditDetails(id);
