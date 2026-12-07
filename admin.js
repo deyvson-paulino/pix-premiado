@@ -6,7 +6,7 @@
    API: /api/admin
    ============================================================ */
 
-   const API = "https://nose-highways-agency-butler.trycloudflare.com/api/admin";
+   const API = "https://somerset-chips-value-architectural.trycloudflare.com/api/admin";
    
    /*const API = "/api/admin";*/
 const TOKEN_KEY = "pix_admin_token";
