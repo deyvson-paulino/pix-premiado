@@ -5,7 +5,7 @@
    PIX PLATAFORMA — PAINEL DO VENDEDOR
    ============================================================ */
 
-const API_URL = "https://nose-highways-agency-butler.trycloudflare.com";
+const API_URL = "https://somerset-chips-value-architectural.trycloudflare.com";
 // const API_URL = window.location.origin;
 
 const token = localStorage.getItem("sellerToken");
