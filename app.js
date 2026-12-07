@@ -27,7 +27,7 @@ const brl = cents =>
 // 2. REQUISIÇÕES
 // ============================================================
 
-const API_BASE = "https://nose-highways-agency-butler.trycloudflare.com";
+const API_BASE = "https://somerset-chips-value-architectural.trycloudflare.com";
 
 async function api(url, options = {}) {
     const apiUrl = new URL(url, API_BASE).toString();
