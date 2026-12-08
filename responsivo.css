@@ -98,3 +98,109 @@ main {
     background: white;
     padding: 45px 7%;
 }
+
+/*PIX*/
+.pix h1 {
+text-align: center;
+font-size: 18px;
+}
+.informe-valor {
+text-align: center;
+}
+.pix img{
+width: 100%;
+background: #fff;
+}
+.pix h3 {
+font-size: 15px;
+margin-top: 20px;
+}
+.dados-qrcode {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      font-size: 13px;
+}
+.faqSectionBackgroundColor_7 {
+  width:90%;
+margin: 20px;
+}
+.faq {
+  background: white;
+  margin: 0 auto;
+  border-radius: 8px;
+  padding: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#conteudo {
+  color: #000;
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background-color: lightgray;
+      border-radius: 5px;
+  }
+  .copy-container {
+      position: relative;
+      display: inline-block;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #f9f9f9;
+      width: 100%;
+      z-index: auto;
+  }
+  .copy-text {
+      word-wrap: break-word;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #333;
+  }
+  .copy-btn {
+      position: absolute;
+      top: -35px;
+      right: 5px;
+      background: #f9f9f9;
+      color: #333;
+      border: none;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 12px;
+      border-radius: 3px;
+      transition: background 0.3s;
+  }
+  .copy-btn:hover {
+      background: #f9f9f9;
+      color: #333;
+  }
+  .copy-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #999;
+      transition: fill 0.3s;
+  }
+  .copy-btn:hover svg {
+      fill: #333;
+  }
+  h1, h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+  .elementor-widget-container {
+    font-size: 14px;
+  }
+  #separator {
+    width: 140px!important;
+    height: 3px!important;
+    background: orange;
+    margin: 0 auto;
+    margin-bottom: 10px;
+  }
+  #separator-clientes {
+    height: 3px!important;
+    background: orange;
+    margin: 0 auto;
+    margin-bottom: 10px;
+  }
