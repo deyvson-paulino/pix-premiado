@@ -94,10 +94,7 @@ header button:hover {
     background: #eab308;
 }
 
-main {
-    background: white;
-    padding: 45px 7%;
-}
+
 /*==========================================*/
 main {
     width: min(1200px, 92%);
@@ -185,6 +182,11 @@ footer {
     font-size: 13px;
 }
 /*===========================================================*/
+
+#purchase-history {
+    background: white;
+    padding: 45px 7%;
+}
 
 /*PIX*/
 .pix h1 {
