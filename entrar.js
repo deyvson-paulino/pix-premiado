@@ -1,6 +1,6 @@
 "use strict";
 
-const API_URL = "https://somerset-chips-value-architectural.trycloudflare.com";
+const API_URL = "https://choice-originally-finding-horizontal.trycloudflare.com";
 
 /*const API_URL = window.location.origin;*/
 
